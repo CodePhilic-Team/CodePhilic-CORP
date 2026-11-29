@@ -311,8 +311,11 @@ export default function InvoicePreview({ invoice }: InvoicePreviewProps) {
                 </div>
                 {(client.address || client.cityCountry || client.email || client.phone) && (
                   <div className="text-[11px] text-black mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                    {client.address && <span>{client.address}</span>}
-                    {client.cityCountry && <span>, {client.cityCountry}</span>}
+                    {(client.address || client.cityCountry) && (
+                      <span>
+                        {[client.address?.trim(), client.cityCountry?.trim()].filter(Boolean).join(', ')}
+                      </span>
+                    )}
                     {client.email && <span>&bull; {client.email}</span>}
                     {client.phone && <span>&bull; {client.phone}</span>}
                   </div>
