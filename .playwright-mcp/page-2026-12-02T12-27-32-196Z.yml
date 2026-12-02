@@ -1,0 +1,795 @@
+- generic [active] [ref=f3e1]:
+  - banner:
+    - generic:
+      - link "CodePhilic Limited home" [ref=f3e3] [cursor=pointer]:
+        - /url: /
+        - img "CodePhilic Logo" [ref=f3e5]
+        - generic [ref=f3e6]: CodePhilic
+      - navigation "Primary navigation" [ref=f3e7]:
+        - button "About" [ref=f3e8]
+        - button "Services" [ref=f3e9]
+        - button "Work" [ref=f3e10]
+        - button "Team" [ref=f3e11]
+        - button "Contact" [ref=f3e12]
+      - generic [ref=f3e13]:
+        - button "Toggle color theme" [ref=f3e14]
+        - button "Book a Call" [ref=f3e17]
+  - main [ref=f3e21]:
+    - generic [ref=f3e25]:
+      - generic [ref=f3e26]:
+        - button "CodePhilic Limited Engineering SaaS, AI & Mission-Critical Systems" [ref=f3e27]:
+          - generic [ref=f3e28]: CodePhilic Limited
+          - generic [ref=f3e32]: Engineering SaaS, AI & Mission-Critical Systems
+        - heading "We Architect Imagination Software for the Next Generation" [level=1] [ref=f3e36]:
+          - text: We Architect Imagination
+          - generic [ref=f3e37]: Software for the Next Generation
+        - paragraph [ref=f3e38]: CodePhilic builds scalable proprietary SaaS and AI products while partnering with institutions and enterprises to engineer reliable, high-impact digital systems.
+        - generic [ref=f3e39]:
+          - button "Explore Products & Work" [ref=f3e40]
+          - button "Start a Conversation" [ref=f3e43]
+        - generic [ref=f3e44]:
+          - generic [ref=f3e45]: SaaS & Web Architecture
+          - generic [ref=f3e50]: iOS & Android Ecosystems
+          - generic [ref=f3e54]: IoT & Live GPS Systems
+          - generic [ref=f3e62]: Applied AI & Automation
+      - generic [ref=f3e70]:
+        - generic [ref=f3e71]:
+          - generic [ref=f3e72]: codephilic.com/products
+          - tablist "CodePhilic Engineering Pillars" [ref=f3e82]:
+            - tab "SaaS & Owned Products" [selected] [ref=f3e83]
+            - tab "IoT & Institutional Systems" [ref=f3e90]
+            - tab "AI & Automation R&D" [ref=f3e98]
+        - generic [ref=f3e103]:
+          - generic [ref=f3e104]:
+            - generic [ref=f3e105]:
+              - generic [ref=f3e106]: 4 Owned Platforms
+              - heading "Proprietary Digital Products & ERPs" [level=2] [ref=f3e108]
+              - paragraph [ref=f3e109]: Full-lifecycle software owned and operated by CodePhilic — engineered for high concurrency, clean UX, and long-term scale.
+            - generic [ref=f3e110]:
+              - generic [ref=f3e111]:
+                - generic [ref=f3e116]:
+                  - paragraph [ref=f3e117]: TourizBook Platform
+                  - paragraph [ref=f3e118]: tourizbook.com · Consumer Tourism SaaS
+                - generic [ref=f3e119]: Live
+              - generic [ref=f3e120]:
+                - generic [ref=f3e125]:
+                  - paragraph [ref=f3e126]: SOHH Hall & Dining Automation
+                  - paragraph [ref=f3e127]: sohh.mbstu.ac.bd · Institutional ERP
+                - generic [ref=f3e128]: Deployed
+              - generic [ref=f3e129]:
+                - generic [ref=f3e134]:
+                  - paragraph [ref=f3e135]: CPSAA Alumni Ecosystem
+                  - paragraph [ref=f3e136]: cpsaa.org · Community & Directory
+                - generic [ref=f3e137]: Active
+            - generic [ref=f3e138]:
+              - generic [ref=f3e139]: Next.js
+              - generic [ref=f3e140]: TypeScript
+              - generic [ref=f3e141]: PostgreSQL
+              - generic [ref=f3e142]: MongoDB
+              - generic [ref=f3e143]: Express
+          - generic [ref=f3e144]:
+            - generic [ref=f3e145]:
+              - generic [ref=f3e146]:
+                - paragraph [ref=f3e147]: 7+
+                - paragraph [ref=f3e148]: Shipped Systems
+                - paragraph [ref=f3e149]: Web, mobile & IoT
+              - generic [ref=f3e150]:
+                - paragraph [ref=f3e151]: "4"
+                - paragraph [ref=f3e152]: Owned Products
+                - paragraph [ref=f3e153]: Built & operated
+              - generic [ref=f3e154]:
+                - paragraph [ref=f3e155]: 4+
+                - paragraph [ref=f3e156]: Organizations
+                - paragraph [ref=f3e157]: Institutional scale
+              - generic [ref=f3e158]:
+                - paragraph [ref=f3e159]: "2"
+                - paragraph [ref=f3e160]: AI Products
+                - paragraph [ref=f3e161]: Active R&D pipeline
+            - generic [ref=f3e163]:
+              - generic [ref=f3e164]:
+                - paragraph [ref=f3e165]: System Architecture & Uptime
+                - paragraph [ref=f3e166]: Production-grade cloud & edge reliability
+              - generic [ref=f3e167]: 99.9% SLA
+    - generic [ref=f3e173]:
+      - generic [ref=f3e174]:
+        - generic [ref=f3e175]: Overview
+        - heading "Built different, ship better" [level=2] [ref=f3e176]
+        - paragraph [ref=f3e177]: A small, elite team with an enormous portfolio of shipped products. We combine deep technical expertise with product thinking to build software that lasts.
+      - generic [ref=f3e178]:
+        - generic [ref=f3e179]:
+          - generic [ref=f3e180]: 0+
+          - generic [ref=f3e181]: Software Projects
+          - generic [ref=f3e182]: Web, mobile and cloud systems delivered
+        - generic [ref=f3e183]:
+          - generic [ref=f3e184]: 0+
+          - generic [ref=f3e185]: Organizations
+          - generic [ref=f3e186]: Organizations and institutions served
+        - generic [ref=f3e187]:
+          - generic [ref=f3e188]: "0"
+          - generic [ref=f3e189]: Owned Products
+          - generic [ref=f3e190]: CodePhilic-owned and operated
+        - generic [ref=f3e191]:
+          - generic [ref=f3e192]: "0"
+          - generic [ref=f3e193]: AI Products
+          - generic [ref=f3e194]: Currently under development
+      - generic [ref=f3e195]:
+        - generic [ref=f3e196]:
+          - generic [ref=f3e197]: "01"
+          - heading "Who We Are" [level=3] [ref=f3e204]
+          - paragraph [ref=f3e205]: CodePhilic Limited is a Bangladesh-registered technology company building its own software products, scalable SaaS platforms and AI solutions, while developing custom digital systems for organizations, institutions and businesses.
+        - generic [ref=f3e206]:
+          - generic [ref=f3e207]: "02"
+          - heading "What We Do" [level=3] [ref=f3e215]
+          - paragraph [ref=f3e216]: We build technology from idea to deployment — from zero-to-one MVPs and product development to scalable web and mobile platforms, APIs, cloud infrastructure and AI-powered systems.
+        - generic [ref=f3e217]:
+          - generic [ref=f3e218]: "03"
+          - heading "Why Us" [level=3] [ref=f3e224]
+          - paragraph [ref=f3e225]: We combine product thinking with strong engineering to build technology that is reliable, scalable and practical. We focus on clean architecture, thoughtful design, transparent development and long-term value — whether we're building our own products or solving complex problems for clients and institutions.
+    - generic [ref=f3e227]:
+      - generic [ref=f3e228]:
+        - generic [ref=f3e229]: Portfolio
+        - heading "Our Work & Solutions" [level=2] [ref=f3e230]:
+          - text: Our Work &
+          - generic [ref=f3e231]: Solutions
+        - paragraph [ref=f3e232]: From institutional platforms and digital products to custom software systems, we build technology that solves real-world problems across education, transportation, tourism, hall management, and digital operations.
+      - generic [ref=f3e233]:
+        - generic [ref=f3e234]:
+          - generic [ref=f3e236]: CPS
+          - generic [ref=f3e237]:
+            - generic [ref=f3e238]: CPS Alumni Association
+            - generic [ref=f3e239]: Education
+            - generic [ref=f3e240]: Alumni network for CPS department at MBSTU
+        - generic [ref=f3e241]:
+          - generic [ref=f3e243]: MW
+          - generic [ref=f3e244]:
+            - generic [ref=f3e245]: MBSTU Wheels Website
+            - generic [ref=f3e246]: Transportation
+            - generic [ref=f3e247]: Real-time GPS tracking for MBSTU transport
+        - generic [ref=f3e248]:
+          - generic [ref=f3e250]: MW
+          - generic [ref=f3e251]:
+            - generic [ref=f3e252]: MBSTU Wheels Mobile App
+            - generic [ref=f3e253]: Wheels
+            - generic [ref=f3e254]: Mobile GPS tracking for university transport
+        - generic [ref=f3e255]:
+          - generic [ref=f3e257]: MW
+          - generic [ref=f3e258]:
+            - generic [ref=f3e259]: MBSTU Transport Website
+            - generic [ref=f3e260]: Transportation
+            - generic [ref=f3e261]: Official website for MBSTU transport schedules and news
+        - generic [ref=f3e262]:
+          - generic [ref=f3e264]: TB
+          - generic [ref=f3e265]:
+            - generic [ref=f3e266]: TourizBook
+            - generic [ref=f3e267]: Tourism
+            - generic [ref=f3e268]: Comprehensive tourism website for local attractions
+        - generic [ref=f3e269]:
+          - generic [ref=f3e271]: MFM
+          - generic [ref=f3e272]:
+            - generic [ref=f3e273]: MBSTU Fleet Management
+            - generic [ref=f3e274]: Logistics
+            - generic [ref=f3e275]: Fleet management solution for MBSTU transportation
+        - generic [ref=f3e276]:
+          - generic [ref=f3e278]: SOHH
+          - generic [ref=f3e279]:
+            - generic [ref=f3e280]: SOHH Automation System
+            - generic [ref=f3e281]: Hall Management
+            - generic [ref=f3e282]: Comprehensive hall and dining automation system for MBSTU
+      - generic [ref=f3e283]:
+        - heading "Built for Real-World Needs" [level=3] [ref=f3e284]
+        - paragraph [ref=f3e285]: Our systems are designed around practical operational challenges — from transportation and institutional management to alumni engagement and digital platforms. We focus on building technology that is useful, reliable and ready for real-world deployment.
+    - generic [ref=f3e287]:
+      - generic [ref=f3e288]:
+        - heading "Engineering Excellence" [level=2] [ref=f3e289]
+        - paragraph [ref=f3e290]: We combine product thinking with strong engineering to build reliable, scalable and practical technology. From product architecture and design systems to APIs, cloud infrastructure and AI, our engineering capabilities span the modern software stack.
+      - generic [ref=f3e291]:
+        - generic [ref=f3e293]:
+          - generic:
+            - heading "Web Architecture & Generic Products" [level=3]
+            - paragraph: High-performance web applications built with modern frameworks. Scalable, accessible, and ultra-fast digital experiences.
+        - generic [ref=f3e295]:
+          - generic:
+            - heading "Mobile Ecosystems" [level=3]
+            - paragraph: Native-feeling iOS and Android applications. Engaging transitions, offline-first capabilities, and perfect form factors.
+        - generic [ref=f3e297]:
+          - generic:
+            - heading "IoT Solutions" [level=3]
+            - paragraph: End-to-end IoT platforms, device integration, and real-time data analytics for smart environments and industries.
+        - generic [ref=f3e299]:
+          - generic:
+            - heading "GPS Tracking Systems" [level=3]
+            - paragraph: Custom GPS tracker solutions for fleet management, asset tracking, and personal safety with live location and analytics.
+        - generic [ref=f3e301]:
+          - generic:
+            - heading "AI-Based Web & App Solutions" [level=3]
+            - paragraph: "AI-powered websites and mobile apps: chatbots, recommendation engines, and automation for smarter user experiences."
+        - generic [ref=f3e303]:
+          - generic:
+            - heading "SaaS & LMS Platforms" [level=3]
+            - paragraph: Custom SaaS products and Learning Management Systems (LMS) for education, business, and productivity—scalable, secure, and feature-rich.
+    - generic [ref=f3e305]:
+      - generic [ref=f3e306]:
+        - generic [ref=f3e307]:
+          - generic [ref=f3e308]: CodePhilic Products
+          - heading "Our own software products, owned and operated by CodePhilic." [level=2] [ref=f3e310]
+        - link "CODEPHILIC PRODUCT · LIVE TourizBook A tourism-focused digital platform developed and owned by CodePhilic, designed to provide a modern experience for discovering destinations, attractions and travel-related services. Next.js TypeScript Express" [ref=f3e312] [cursor=pointer]:
+          - /url: https://tourizbook.com/
+          - generic [ref=f3e314]:
+            - generic [ref=f3e316]:
+              - generic [ref=f3e317]: CODEPHILIC PRODUCT · LIVE
+              - heading "TourizBook" [level=3] [ref=f3e318]
+            - paragraph [ref=f3e323]: A tourism-focused digital platform developed and owned by CodePhilic, designed to provide a modern experience for discovering destinations, attractions and travel-related services.
+            - generic [ref=f3e324]:
+              - generic [ref=f3e325]: Next.js
+              - generic [ref=f3e326]: TypeScript
+              - generic [ref=f3e327]: Express
+      - generic [ref=f3e328]:
+        - generic [ref=f3e329]:
+          - generic [ref=f3e330]: CodePhilic Technology & Institutional Deployments
+          - heading "Reusable technology and software modules developed by CodePhilic and deployed for real-world institutional use." [level=2] [ref=f3e332]
+        - generic [ref=f3e333]:
+          - link "CODEPHILIC-OWNED TECHNOLOGY · DEPLOYED AT SOHH / MBSTU SOHH — Shahid Osman Hadi Hall Automation System A comprehensive hall management and dining automation system developed by CodePhilic for Shahid Osman Hadi Hall at Mawlana Bhashani Science and Technology University (MBSTU). Next.js Express TypeScript MongoDB" [ref=f3e334] [cursor=pointer]:
+            - /url: https://sohh.mbstu.ac.bd/
+            - generic [ref=f3e336]:
+              - generic [ref=f3e338]:
+                - generic [ref=f3e339]: CODEPHILIC-OWNED TECHNOLOGY · DEPLOYED AT SOHH / MBSTU
+                - heading "SOHH — Shahid Osman Hadi Hall Automation System" [level=3] [ref=f3e340]
+              - paragraph [ref=f3e345]: A comprehensive hall management and dining automation system developed by CodePhilic for Shahid Osman Hadi Hall at Mawlana Bhashani Science and Technology University (MBSTU).
+              - generic [ref=f3e346]:
+                - generic [ref=f3e347]: Next.js
+                - generic [ref=f3e348]: Express
+                - generic [ref=f3e349]: TypeScript
+                - generic [ref=f3e350]: MongoDB
+          - link "CODEPHILIC-OWNED TECHNOLOGY · DEPLOYED FOR MBSTU MBSTU WHEELs Platform A transportation technology platform developed by CodePhilic and deployed for MBSTU, supporting real-time vehicle tracking and digital transportation services. IoT GPS Real-time Tracking Cloud" [ref=f3e351] [cursor=pointer]:
+            - /url: https://transport.mbstu.ac.bd/MBSTU-Wheels/SignIn
+            - generic [ref=f3e353]:
+              - generic [ref=f3e355]:
+                - generic [ref=f3e356]: CODEPHILIC-OWNED TECHNOLOGY · DEPLOYED FOR MBSTU
+                - heading "MBSTU WHEELs Platform" [level=3] [ref=f3e357]
+              - paragraph [ref=f3e362]: A transportation technology platform developed by CodePhilic and deployed for MBSTU, supporting real-time vehicle tracking and digital transportation services.
+              - generic [ref=f3e363]:
+                - generic [ref=f3e364]: IoT
+                - generic [ref=f3e365]: GPS
+                - generic [ref=f3e366]: Real-time Tracking
+                - generic [ref=f3e367]: Cloud
+          - link "CODEPHILIC TECHNOLOGY · UNDER CONSTRUCTION CPSAA Alumni Platform An alumni platform currently under construction for the CPS Alumni Association, being developed as a commitment to support alumni engagement and digital operations. Next.js Express TypeScript" [ref=f3e368] [cursor=pointer]:
+            - /url: https://www.cpsaa.org/
+            - generic [ref=f3e370]:
+              - generic [ref=f3e372]:
+                - generic [ref=f3e373]: CODEPHILIC TECHNOLOGY · UNDER CONSTRUCTION
+                - heading "CPSAA Alumni Platform" [level=3] [ref=f3e374]
+              - paragraph [ref=f3e379]: An alumni platform currently under construction for the CPS Alumni Association, being developed as a commitment to support alumni engagement and digital operations.
+              - generic [ref=f3e380]:
+                - generic [ref=f3e381]: Next.js
+                - generic [ref=f3e382]: Express
+                - generic [ref=f3e383]: TypeScript
+      - generic [ref=f3e384]:
+        - generic [ref=f3e385]:
+          - generic [ref=f3e386]: Client & Institutional Solutions
+          - heading "Digital systems designed and developed by CodePhilic for organizations, institutions and businesses." [level=2] [ref=f3e388]
+        - generic [ref=f3e389]:
+          - link "INSTITUTIONAL SOLUTION · DEVELOPED BY CODEPHILIC MBSTU WHEELs Mobile App Official mobile application supporting MBSTU transportation services and real-time vehicle tracking. Android iOS Flutter GPS" [ref=f3e390] [cursor=pointer]:
+            - /url: https://play.google.com/store/search?q=mbstu+wheels&c=apps&hl=bn
+            - generic [ref=f3e392]:
+              - generic [ref=f3e394]:
+                - generic [ref=f3e395]: INSTITUTIONAL SOLUTION · DEVELOPED BY CODEPHILIC
+                - heading "MBSTU WHEELs Mobile App" [level=3] [ref=f3e396]
+              - paragraph [ref=f3e401]: Official mobile application supporting MBSTU transportation services and real-time vehicle tracking.
+              - generic [ref=f3e402]:
+                - generic [ref=f3e403]: Android
+                - generic [ref=f3e404]: iOS
+                - generic [ref=f3e405]: Flutter
+                - generic [ref=f3e406]: GPS
+          - link "INSTITUTIONAL SOLUTION · DEVELOPED BY CODEPHILIC MBSTU WHEELs Web App Web-based transportation platform supporting live vehicle tracking, routes and transportation operations. Next.js Express TypeScript PostgreSQL" [ref=f3e407] [cursor=pointer]:
+            - /url: https://transport.mbstu.ac.bd/MBSTU-Wheels/SignIn
+            - generic [ref=f3e409]:
+              - generic [ref=f3e411]:
+                - generic [ref=f3e412]: INSTITUTIONAL SOLUTION · DEVELOPED BY CODEPHILIC
+                - heading "MBSTU WHEELs Web App" [level=3] [ref=f3e413]
+              - paragraph [ref=f3e418]: Web-based transportation platform supporting live vehicle tracking, routes and transportation operations.
+              - generic [ref=f3e419]:
+                - generic [ref=f3e420]: Next.js
+                - generic [ref=f3e421]: Express
+                - generic [ref=f3e422]: TypeScript
+                - generic [ref=f3e423]: PostgreSQL
+          - link "INSTITUTIONAL SOLUTION · DEVELOPED BY CODEPHILIC MBSTU Transport Website Official digital platform for MBSTU transportation information, schedules, routes and updates. Next.js Express TypeScript TailwindCSS" [ref=f3e424] [cursor=pointer]:
+            - /url: https://transport.mbstu.ac.bd/
+            - generic [ref=f3e426]:
+              - generic [ref=f3e428]:
+                - generic [ref=f3e429]: INSTITUTIONAL SOLUTION · DEVELOPED BY CODEPHILIC
+                - heading "MBSTU Transport Website" [level=3] [ref=f3e430]
+              - paragraph [ref=f3e435]: Official digital platform for MBSTU transportation information, schedules, routes and updates.
+              - generic [ref=f3e436]:
+                - generic [ref=f3e437]: Next.js
+                - generic [ref=f3e438]: Express
+                - generic [ref=f3e439]: TypeScript
+                - generic [ref=f3e440]: TailwindCSS
+          - link "INSTITUTIONAL SOLUTION · DEVELOPED BY CODEPHILIC CPS Department Alumni Website Digital alumni platform for the Department of Computer Science and Engineering at MBSTU, supporting alumni information, communication and community engagement. Next.js TypeScript Express" [ref=f3e441] [cursor=pointer]:
+            - /url: https://www.cpsaa.org/
+            - generic [ref=f3e443]:
+              - generic [ref=f3e445]:
+                - generic [ref=f3e446]: INSTITUTIONAL SOLUTION · DEVELOPED BY CODEPHILIC
+                - heading "CPS Department Alumni Website" [level=3] [ref=f3e447]
+              - paragraph [ref=f3e452]: Digital alumni platform for the Department of Computer Science and Engineering at MBSTU, supporting alumni information, communication and community engagement.
+              - generic [ref=f3e453]:
+                - generic [ref=f3e454]: Next.js
+                - generic [ref=f3e455]: TypeScript
+                - generic [ref=f3e456]: Express
+          - link "INSTITUTIONAL SOLUTION · DEVELOPED BY CODEPHILIC MBSTU Fleet Management Fleet management technology developed to support MBSTU transportation operations and vehicle management. Next.js Express TypeScript Analytics" [ref=f3e457] [cursor=pointer]:
+            - /url: https://transport.mbstu.ac.bd/
+            - generic [ref=f3e459]:
+              - generic [ref=f3e461]:
+                - generic [ref=f3e462]: INSTITUTIONAL SOLUTION · DEVELOPED BY CODEPHILIC
+                - heading "MBSTU Fleet Management" [level=3] [ref=f3e463]
+              - paragraph [ref=f3e468]: Fleet management technology developed to support MBSTU transportation operations and vehicle management.
+              - generic [ref=f3e469]:
+                - generic [ref=f3e470]: Next.js
+                - generic [ref=f3e471]: Express
+                - generic [ref=f3e472]: TypeScript
+                - generic [ref=f3e473]: Analytics
+      - generic [ref=f3e474]:
+        - generic [ref=f3e475]:
+          - generic [ref=f3e476]: AI Products
+          - heading "CodePhilic is currently developing a portfolio of AI-powered products designed to solve practical problems through intelligent automation, generative AI and machine learning." [level=2] [ref=f3e478]
+          - paragraph [ref=f3e479]: Our AI products are currently in active development and will be introduced as they reach product readiness.
+        - generic [ref=f3e480]:
+          - link "Intelligent Workflow & Automation AI Product — Coming Soon An AI-powered product being developed to automate complex digital workflows, reduce repetitive tasks and help users make faster, data-informed decisions. AI Machine Learning Python Private Development" [ref=f3e481] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=f3e483]:
+              - generic [ref=f3e485]:
+                - generic [ref=f3e486]: Intelligent Workflow & Automation
+                - heading "AI Product — Coming Soon" [level=3] [ref=f3e487]
+              - paragraph [ref=f3e492]: An AI-powered product being developed to automate complex digital workflows, reduce repetitive tasks and help users make faster, data-informed decisions.
+              - generic [ref=f3e493]:
+                - generic [ref=f3e494]: AI
+                - generic [ref=f3e495]: Machine Learning
+                - generic [ref=f3e496]: Python
+                - generic [ref=f3e497]: Private Development
+          - link "Generative AI & Intelligent Data AI Product — Coming Soon A next-generation generative AI product under development, focused on intelligent interaction with data and scalable AI-powered workflows. Generative AI LLMs Python Private Development" [ref=f3e498] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=f3e500]:
+              - generic [ref=f3e502]:
+                - generic [ref=f3e503]: Generative AI & Intelligent Data
+                - heading "AI Product — Coming Soon" [level=3] [ref=f3e504]
+              - paragraph [ref=f3e509]: A next-generation generative AI product under development, focused on intelligent interaction with data and scalable AI-powered workflows.
+              - generic [ref=f3e510]:
+                - generic [ref=f3e511]: Generative AI
+                - generic [ref=f3e512]: LLMs
+                - generic [ref=f3e513]: Python
+                - generic [ref=f3e514]: Private Development
+        - generic [ref=f3e515]: More details will be announced as these products move toward public release.
+    - generic [ref=f3e517]:
+      - generic [ref=f3e518]:
+        - generic [ref=f3e519]: The Team
+        - heading "The people behind the craft" [level=2] [ref=f3e520]
+        - paragraph [ref=f3e521]: CodePhilic is founded and operated by a four-member leadership team with responsibilities spanning technology, product development, marketing, finance and operations.The founding team remains actively involved in product development, engineering and day-to-day company operations, with each founder leading a primary area of the business.
+      - generic [ref=f3e522]:
+        - generic [ref=f3e525]:
+          - img "Md. Rakibul Islam" [ref=f3e527]
+          - generic [ref=f3e528]:
+            - heading "Md. Rakibul Islam" [level=3] [ref=f3e529]
+            - generic [ref=f3e530]:
+              - generic [ref=f3e531]: Leading Founder & CEO
+              - generic [ref=f3e532]: Managing Director · Director
+          - generic [ref=f3e533]:
+            - generic [ref=f3e534]: Executive & Statutory Roles
+            - list [ref=f3e535]:
+              - listitem [ref=f3e536]:
+                - generic [ref=f3e538]: Leading Founder & CEO (Chief Executive Officer)
+              - listitem [ref=f3e539]:
+                - generic [ref=f3e541]: Managing Director & Director
+              - listitem [ref=f3e542]:
+                - generic [ref=f3e544]: CTO (Chief Technology Officer) · CSO (Chief Strategy Officer)
+          - generic [ref=f3e545]:
+            - link "Md. Rakibul Islam LinkedIn" [ref=f3e546] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/rakibul-islam-8372852bb/
+              - generic [ref=f3e549]: LinkedIn
+            - link "Md. Rakibul Islam GitHub" [ref=f3e550] [cursor=pointer]:
+              - /url: https://github.com/rakibtkg
+              - generic [ref=f3e553]: GitHub
+            - link "Md. Rakibul Islam Email" [ref=f3e554] [cursor=pointer]:
+              - /url: mailto:rakibulislammbstu32@gmail.com
+              - generic [ref=f3e557]: Email
+        - generic [ref=f3e560]:
+          - img "Druba Paul" [ref=f3e562]
+          - generic [ref=f3e563]:
+            - heading "Druba Paul" [level=3] [ref=f3e564]
+            - generic [ref=f3e565]:
+              - generic [ref=f3e566]: Co-Founder & CMO
+              - generic [ref=f3e567]: Director
+          - generic [ref=f3e568]:
+            - generic [ref=f3e569]: Executive & Statutory Roles
+            - list [ref=f3e570]:
+              - listitem [ref=f3e571]:
+                - generic [ref=f3e573]: Co-Founder & CMO (Chief Marketing Officer)
+              - listitem [ref=f3e574]:
+                - generic [ref=f3e576]: Director
+              - listitem [ref=f3e577]:
+                - generic [ref=f3e579]: CRO (Chief Revenue Officer) · CPO (Chief Product Officer)
+          - generic [ref=f3e580]:
+            - link "Druba Paul LinkedIn" [ref=f3e581] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/dhruba-paul-69342b363/
+              - generic [ref=f3e584]: LinkedIn
+            - link "Druba Paul GitHub" [ref=f3e585] [cursor=pointer]:
+              - /url: https://github.com/DHRUBA-NIRO
+              - generic [ref=f3e588]: GitHub
+            - link "Druba Paul Email" [ref=f3e589] [cursor=pointer]:
+              - /url: mailto:dhrubacse276mbstu@gmail.com
+              - generic [ref=f3e592]: Email
+        - generic [ref=f3e595]:
+          - img "Iftekhar Alam Shuvo" [ref=f3e597]
+          - generic [ref=f3e598]:
+            - heading "Iftekhar Alam Shuvo" [level=3] [ref=f3e599]
+            - generic [ref=f3e600]:
+              - generic [ref=f3e601]: Co-Founder & CFO
+              - generic [ref=f3e602]: Director
+          - generic [ref=f3e603]:
+            - generic [ref=f3e604]: Executive & Statutory Roles
+            - list [ref=f3e605]:
+              - listitem [ref=f3e606]:
+                - generic [ref=f3e608]: Co-Founder & CFO (Chief Financial Officer)
+              - listitem [ref=f3e609]:
+                - generic [ref=f3e611]: Director
+              - listitem [ref=f3e612]:
+                - generic [ref=f3e614]: Compliance & Finance Lead · Advisory CSO
+          - generic [ref=f3e615]:
+            - link "Iftekhar Alam Shuvo LinkedIn" [ref=f3e616] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/iftekhar-alam-shuvo-4742842bb/
+              - generic [ref=f3e619]: LinkedIn
+            - link "Iftekhar Alam Shuvo GitHub" [ref=f3e620] [cursor=pointer]:
+              - /url: https://github.com/SHUVOika
+              - generic [ref=f3e623]: GitHub
+            - link "Iftekhar Alam Shuvo Email" [ref=f3e624] [cursor=pointer]:
+              - /url: mailto:ikashuvo8@gmail.com
+              - generic [ref=f3e627]: Email
+        - generic [ref=f3e630]:
+          - img "Md. Habibur Rahman" [ref=f3e632]
+          - generic [ref=f3e633]:
+            - heading "Md. Habibur Rahman" [level=3] [ref=f3e634]
+            - generic [ref=f3e635]:
+              - generic [ref=f3e636]: Co-Founder & COO
+              - generic [ref=f3e637]: Director
+          - generic [ref=f3e638]:
+            - generic [ref=f3e639]: Executive & Statutory Roles
+            - list [ref=f3e640]:
+              - listitem [ref=f3e641]:
+                - generic [ref=f3e643]: Co-Founder & COO (Chief Operating Officer)
+              - listitem [ref=f3e644]:
+                - generic [ref=f3e646]: Director
+              - listitem [ref=f3e647]:
+                - generic [ref=f3e649]: CBO (Chief Business Officer) · Advisory CTO
+          - generic [ref=f3e650]:
+            - link "Md. Habibur Rahman LinkedIn" [ref=f3e651] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/habib007/
+              - generic [ref=f3e654]: LinkedIn
+            - link "Md. Habibur Rahman GitHub" [ref=f3e655] [cursor=pointer]:
+              - /url: https://github.com/himaloy007
+              - generic [ref=f3e658]: GitHub
+            - link "Md. Habibur Rahman Email" [ref=f3e659] [cursor=pointer]:
+              - /url: mailto:md.habiburrahman00369@gmail.com
+              - generic [ref=f3e662]: Email
+      - heading "Advisor" [level=2] [ref=f3e664]
+      - generic [ref=f3e668]:
+        - img "Dr. Md. Sazzad Hossain" [ref=f3e670]
+        - generic [ref=f3e671]:
+          - heading "Dr. Md. Sazzad Hossain" [level=3] [ref=f3e672]
+          - generic [ref=f3e673]:
+            - generic [ref=f3e674]: Advisor
+            - generic [ref=f3e675]: MBSTU Faculty
+        - paragraph [ref=f3e676]: Professor, Department of Computer Science and Engineering (CSE), Mawlana Bhashani Science and Technology University (MBSTU). Advising CodePhilic on advanced technology, strategic development, and academic-industry alignment.
+        - link "MBSTU Faculty Profile" [ref=f3e678] [cursor=pointer]:
+          - /url: https://cse.mbstu.ac.bd/teacher/dr-md-sazzad-hossain
+          - text: MBSTU Faculty Profile →
+    - generic [ref=f3e680]:
+      - generic [ref=f3e681]:
+        - generic [ref=f3e682]: Contact
+        - heading "Let's build something great" [level=2] [ref=f3e683]
+        - paragraph [ref=f3e684]: Have a project in mind? We'd love to hear about it. Drop us a message and we'll get back within 24 hours.
+      - generic [ref=f3e685]:
+        - generic [ref=f3e686]:
+          - heading "Send us a message" [level=3] [ref=f3e692]
+          - generic [ref=f3e693]:
+            - generic [ref=f3e694]:
+              - generic [ref=f3e695]:
+                - generic [ref=f3e696]: Full Name
+                - textbox "John Doe" [ref=f3e697]
+              - generic [ref=f3e698]:
+                - generic [ref=f3e699]: Email
+                - textbox "you@company.com" [ref=f3e700]
+            - generic [ref=f3e701]:
+              - generic [ref=f3e702]:
+                - generic [ref=f3e703]: Department
+                - combobox [ref=f3e705] [cursor=pointer]:
+                  - option "General Contact" [selected]
+                  - option "Technical Support"
+                  - option "Partnership / Business"
+              - generic [ref=f3e706]:
+                - generic [ref=f3e707]: Subject
+                - textbox "What's this about?" [ref=f3e708]
+            - generic [ref=f3e709]:
+              - generic [ref=f3e710]: Message
+              - textbox "Tell us about your project, timeline, and budget..." [ref=f3e711]
+            - button "Send Message" [ref=f3e712]
+        - generic [ref=f3e716]:
+          - generic [ref=f3e717]:
+            - heading "Prefer email?" [level=3] [ref=f3e718]
+            - generic [ref=f3e719]:
+              - link "contact@codephilic.com General" [ref=f3e720] [cursor=pointer]:
+                - /url: mailto:contact@codephilic.com
+                - generic [ref=f3e724]: contact@codephilic.com
+                - generic [ref=f3e725]: General
+              - link "support@codephilic.com Support" [ref=f3e726] [cursor=pointer]:
+                - /url: mailto:support@codephilic.com
+                - generic [ref=f3e730]: support@codephilic.com
+                - generic [ref=f3e731]: Support
+              - link "founders@codephilic.com Business" [ref=f3e732] [cursor=pointer]:
+                - /url: mailto:founders@codephilic.com
+                - generic [ref=f3e736]: founders@codephilic.com
+                - generic [ref=f3e737]: Business
+            - generic [ref=f3e738]:
+              - generic [ref=f3e739]:
+                - generic [ref=f3e740]: Response time
+                - generic [ref=f3e741]: Within 24 hours
+              - generic [ref=f3e742]:
+                - generic [ref=f3e743]: Availability
+                - generic [ref=f3e744]: Mon – Fri, 9am – 6pm BST
+              - generic [ref=f3e745]:
+                - generic [ref=f3e746]: Project intake
+                - generic [ref=f3e747]: Open for Q2 2026
+          - generic [ref=f3e748]:
+            - generic [ref=f3e749]:
+              - heading "Stay in the loop" [level=3] [ref=f3e750]
+              - paragraph [ref=f3e751]: Get monthly insights on software engineering, product design, and what we're shipping.
+            - generic [ref=f3e752]:
+              - textbox "your@email.com" [ref=f3e753]
+              - button "Subscribe" [ref=f3e754]
+            - paragraph [ref=f3e757]: No spam, ever. Unsubscribe anytime.
+    - generic [ref=f3e758]:
+      - generic [ref=f3e759]:
+        - generic [ref=f3e761]:
+          - generic [ref=f3e762]: Our Tech Stacks
+          - generic [aria-hidden] [ref=f3e763]: Our Tech Stacks
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - img "NEXT.JS"
+                - text: NEXT.JS
+                - generic: •
+              - generic:
+                - text: REACT
+                - generic: •
+              - generic:
+                - img "TYPESCRIPT"
+                - text: TYPESCRIPT
+                - generic: •
+              - generic:
+                - text: TAILWIND CSS
+                - generic: •
+              - generic:
+                - img "NODE.JS"
+                - text: NODE.JS
+                - generic: •
+              - generic:
+                - text: FLUTTER
+                - generic: •
+              - generic:
+                - text: ANDROID
+                - generic: •
+              - generic:
+                - img "NEXT.JS"
+                - text: NEXT.JS
+                - generic: •
+              - generic:
+                - text: REACT
+                - generic: •
+              - generic:
+                - img "TYPESCRIPT"
+                - text: TYPESCRIPT
+                - generic: •
+              - generic:
+                - text: TAILWIND CSS
+                - generic: •
+              - generic:
+                - img "NODE.JS"
+                - text: NODE.JS
+                - generic: •
+              - generic:
+                - text: FLUTTER
+                - generic: •
+              - generic:
+                - text: ANDROID
+                - generic: •
+              - generic:
+                - img "NEXT.JS"
+                - text: NEXT.JS
+                - generic: •
+              - generic:
+                - text: REACT
+                - generic: •
+              - generic:
+                - img "TYPESCRIPT"
+                - text: TYPESCRIPT
+                - generic: •
+              - generic:
+                - text: TAILWIND CSS
+                - generic: •
+              - generic:
+                - img "NODE.JS"
+                - text: NODE.JS
+                - generic: •
+              - generic:
+                - text: FLUTTER
+                - generic: •
+              - generic:
+                - text: ANDROID
+                - generic: •
+              - generic:
+                - img "NEXT.JS"
+                - text: NEXT.JS
+                - generic: •
+              - generic:
+                - text: REACT
+                - generic: •
+              - generic:
+                - img "TYPESCRIPT"
+                - text: TYPESCRIPT
+                - generic: •
+              - generic:
+                - text: TAILWIND CSS
+                - generic: •
+              - generic:
+                - img "NODE.JS"
+                - text: NODE.JS
+                - generic: •
+              - generic:
+                - text: FLUTTER
+                - generic: •
+              - generic:
+                - text: ANDROID
+                - generic: •
+          - generic:
+            - generic:
+              - generic:
+                - img "EXPRESS.JS"
+                - text: EXPRESS.JS
+                - generic: •
+              - generic:
+                - text: PYTHON
+                - generic: •
+              - generic:
+                - text: DJANGO
+                - generic: •
+              - generic:
+                - img "POSTGRESQL"
+                - text: POSTGRESQL
+                - generic: •
+              - generic:
+                - img "MONGODB"
+                - text: MONGODB
+                - generic: •
+              - generic:
+                - text: IOS
+                - generic: •
+              - generic:
+                - img "EXPRESS.JS"
+                - text: EXPRESS.JS
+                - generic: •
+              - generic:
+                - text: PYTHON
+                - generic: •
+              - generic:
+                - text: DJANGO
+                - generic: •
+              - generic:
+                - img "POSTGRESQL"
+                - text: POSTGRESQL
+                - generic: •
+              - generic:
+                - img "MONGODB"
+                - text: MONGODB
+                - generic: •
+              - generic:
+                - text: IOS
+                - generic: •
+              - generic:
+                - img "EXPRESS.JS"
+                - text: EXPRESS.JS
+                - generic: •
+              - generic:
+                - text: PYTHON
+                - generic: •
+              - generic:
+                - text: DJANGO
+                - generic: •
+              - generic:
+                - img "POSTGRESQL"
+                - text: POSTGRESQL
+                - generic: •
+              - generic:
+                - img "MONGODB"
+                - text: MONGODB
+                - generic: •
+              - generic:
+                - text: IOS
+                - generic: •
+              - generic:
+                - img "EXPRESS.JS"
+                - text: EXPRESS.JS
+                - generic: •
+              - generic:
+                - text: PYTHON
+                - generic: •
+              - generic:
+                - text: DJANGO
+                - generic: •
+              - generic:
+                - img "POSTGRESQL"
+                - text: POSTGRESQL
+                - generic: •
+              - generic:
+                - img "MONGODB"
+                - text: MONGODB
+                - generic: •
+              - generic:
+                - text: IOS
+                - generic: •
+      - generic [ref=f3e764]:
+        - generic [ref=f3e765]:
+          - generic [ref=f3e766]:
+            - link "CodePhilic Logo CodePhilic Limited" [ref=f3e767] [cursor=pointer]:
+              - /url: /
+              - img "CodePhilic Logo" [ref=f3e768]
+              - generic [ref=f3e769]: CodePhilic Limited
+            - paragraph [ref=f3e770]: CodePhilic is a Bangladesh-based technology company building scalable SaaS and AI products while developing custom digital systems for organizations, institutions and businesses.
+            - generic [ref=f3e771]:
+              - paragraph [ref=f3e772]:
+                - text: "Contact:"
+                - link "contact@codephilic.com" [ref=f3e773] [cursor=pointer]:
+                  - /url: mailto:contact@codephilic.com
+              - generic [ref=f3e774]:
+                - generic [ref=f3e775]: "Phone:"
+                - generic [ref=f3e776]:
+                  - link "01812049163 (Rakibul)" [ref=f3e777] [cursor=pointer]:
+                    - /url: tel:01812049163
+                  - link "0172889798 (Habib)" [ref=f3e778] [cursor=pointer]:
+                    - /url: tel:0172889798
+                  - link "01765848893 (Dhruba)" [ref=f3e779] [cursor=pointer]:
+                    - /url: tel:01765848893
+                  - link "01777990263 (Shuvo)" [ref=f3e780] [cursor=pointer]:
+                    - /url: tel:01777990263
+          - generic [ref=f3e781]:
+            - heading "Company" [level=4] [ref=f3e782]
+            - list [ref=f3e783]:
+              - listitem [ref=f3e784]:
+                - link "About Us" [ref=f3e785] [cursor=pointer]:
+                  - /url: "#about"
+              - listitem [ref=f3e786]:
+                - link "Services" [ref=f3e787] [cursor=pointer]:
+                  - /url: "#services"
+              - listitem [ref=f3e788]:
+                - link "Our Work" [ref=f3e789] [cursor=pointer]:
+                  - /url: "#work"
+              - listitem [ref=f3e790]:
+                - link "Contact" [ref=f3e791] [cursor=pointer]:
+                  - /url: "#contact"
+              - listitem [ref=f3e792]:
+                - link "Invoice Generator" [ref=f3e793] [cursor=pointer]:
+                  - /url: /invoice-generator
+          - generic [ref=f3e794]:
+            - heading "Social" [level=4] [ref=f3e795]
+            - list [ref=f3e796]:
+              - listitem [ref=f3e797]:
+                - link "LinkedIn" [ref=f3e798] [cursor=pointer]:
+                  - /url: https://www.linkedin.com/company/codephilic-limited/
+              - listitem [ref=f3e806]:
+                - link "Facebook" [ref=f3e807] [cursor=pointer]:
+                  - /url: https://www.facebook.com/share/1UyoDxc6iB/
+        - generic [ref=f3e813]:
+          - paragraph [ref=f3e814]: © 2026 CodePhilic Limited. All rights reserved.
+          - generic [ref=f3e815]:
+            - link "Privacy Policy" [ref=f3e816] [cursor=pointer]:
+              - /url: "#"
+            - link "Terms of Service" [ref=f3e817] [cursor=pointer]:
+              - /url: "#"
+  - button "Open Next.js Dev Tools" [ref=f3e823] [cursor=pointer]

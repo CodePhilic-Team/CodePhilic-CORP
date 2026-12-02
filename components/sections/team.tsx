@@ -3,7 +3,8 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import Image from "next/image";
-import { FaGithub, FaLinkedin, FaTwitter, FaFacebook, FaEnvelope } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { ArrowUpRight } from "lucide-react";
 type TeamMember = {
   name: string;
   image: string;
@@ -117,295 +118,177 @@ const advisors: TeamMember[] = [
       website: "https://cse.mbstu.ac.bd/teacher/dr-md-sazzad-hossain",
     },
   },
+  {
+    name: "Dr. Mostofa Kamal Nasir",
+    image: "/team/advisor2.jpg",
+    role: "Academic & Strategic Advisor",
+    primaryRole: "Advisor",
+    secondaryRole: "MBSTU Faculty",
+    bio: "Department of Computer Science and Engineering (CSE), Mawlana Bhashani Science and Technology University (MBSTU).\n\nAdvising CodePhilic on technology, strategic development, and academic-industry alignment.",
+    initials: "MN",
+    accent: "#0EA5E9",
+    social: {
+      website: "https://cse.mbstu.ac.bd/teacher/dr-mostofa-kamal-nasir",
+    },
+  },
 ];
+
+const CUTOUTS: Record<string, string> = {
+  "Md. Rakibul Islam": "/team/codephilic/rbf.webp",
+  "Druba Paul": "/team/codephilic/dp.webp",
+  "Iftekhar Alam Shuvo": "/team/codephilic/sb.webp",
+  "Md. Habibur Rahman": "/team/codephilic/hbff.webp",
+};
+
+/** Cut-out portrait standing on an accent stage; the head breaks out of the top edge. */
+function MemberCard({ member, i, inView }: { member: TeamMember; i: number; inView: boolean }) {
+  const c = member.accent;
+  const social = "flex size-9 items-center justify-center rounded-full bg-foreground/[0.07] text-foreground/80 transition-colors hover:bg-foreground hover:text-background";
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 40 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay: 0.1 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      className="group allow-shadow relative flex flex-col pt-12"
+    >
+      {/* Stage */}
+      <div className="relative h-[185px]">
+        <div
+          className="absolute inset-0 overflow-hidden rounded-t-[28px]"
+          style={{ background: `linear-gradient(180deg, ${c}55 0%, ${c}1A 70%, transparent)` }}
+        >
+          <span
+            aria-hidden
+            className="absolute -bottom-6 left-1/2 -translate-x-1/2 select-none font-display text-[130px] font-bold leading-none tracking-[-0.06em] transition-transform duration-700 group-hover:scale-110"
+            style={{ color: `${c}38` }}
+          >
+            {member.initials}
+          </span>
+          <span className="absolute left-5 top-4 font-code text-[10px] font-bold tracking-[0.2em]" style={{ color: c }}>
+            {String(i + 1).padStart(2, "0")} / {String(team.length).padStart(2, "0")}
+          </span>
+        </div>
+        <div className="absolute bottom-0 left-1/2 aspect-square w-[78%] -translate-x-1/2 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2 group-hover:scale-[1.04]">
+          <Image
+            src={CUTOUTS[member.name] ?? member.image}
+            alt={member.name}
+            fill
+            sizes="(min-width:1024px) 30vw, 70vw"
+            className="object-contain object-bottom"
+          />
+        </div>
+      </div>
+
+      {/* Body */}
+      <div
+        className="relative z-10 flex flex-1 flex-col gap-4 rounded-b-[28px] p-6 pt-5"
+        style={{ background: `linear-gradient(180deg, ${c}1A, rgba(255,255,255,0.03) 45%)` }}
+      >
+        <div className="flex flex-col gap-1">
+          <h3 className="font-display text-2xl font-semibold leading-tight tracking-[-0.03em] text-foreground">{member.name}</h3>
+          <span className="font-code text-[10px] font-bold uppercase tracking-[0.16em]" style={{ color: c }}>
+            {member.primaryRole || member.role}
+          </span>
+          {member.secondaryRole && <span className="text-xs text-foreground/55">{member.secondaryRole}</span>}
+        </div>
+        <ul className="flex-1 space-y-1.5">
+          {member.executiveRoles?.map((r) => (
+            <li key={r} className="flex items-start gap-2 text-xs leading-relaxed text-foreground/70">
+              <span className="mt-1.5 size-1.5 shrink-0 rounded-full" style={{ background: c }} />
+              {r}
+            </li>
+          ))}
+        </ul>
+        <div className="flex gap-2">
+          {member.social.linkedin && (
+            <a href={member.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} LinkedIn`} className={social}><FaLinkedin className="size-4" /></a>
+          )}
+          {member.social.github && (
+            <a href={member.social.github} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} GitHub`} className={social}><FaGithub className="size-4" /></a>
+          )}
+          {member.social.email && (
+            <a href={`mailto:${member.social.email}`} aria-label={`${member.name} Email`} title={member.social.email} className={social}><FaEnvelope className="size-4" /></a>
+          )}
+        </div>
+      </div>
+    </motion.article>
+  );
+}
 
 export function Team() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="team" className="py-24 md:py-32 relative overflow-hidden scroll-mt-24">
-      {/* Radial bg glow */}
+    <section id="team" className="relative scroll-mt-24 overflow-hidden py-24 md:py-32">
       <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 50% at 50% 100%, rgba(59,130,246,0.06), transparent)",
-        }}
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "radial-gradient(ellipse 80% 50% at 50% 100%, rgba(59,130,246,0.07), transparent)" }}
       />
-
-      <div
-        className="container px-4 md:px-6 max-w-7xl mx-auto relative z-10"
-        ref={ref}
-      >
-        {/* Header */}
+      <div className="container relative z-10 mx-auto max-w-7xl px-4 md:px-6" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col gap-4 mb-16 max-w-3xl"
+          className="mb-16 flex max-w-3xl flex-col gap-4"
         >
-          <span className="text-[#3B82F6] text-sm font-semibold uppercase tracking-widest font-heading">
-            The Team
-          </span>
-          <h2 className="font-heading tracking-tighter text-4xl md:text-5xl font-bold text-foreground">
-            The people behind <span className="text-[#3B82F6]">the craft</span>
+          <span className="font-code text-xs font-bold uppercase tracking-[0.22em] text-[#3B82F6]">The Team</span>
+          <h2 className="font-heading text-4xl font-bold tracking-tighter text-foreground md:text-5xl">
+            The people behind <span className="text-gradient-brand">the craft</span>
           </h2>
-          <p className="text-foreground/60 text-lg sm:text-xl font-sans leading-relaxed">
+          <p className="font-sans text-lg leading-relaxed text-foreground/60 sm:text-xl">
             CodePhilic is founded and operated by a four-member leadership team with responsibilities spanning technology, product development, marketing, finance and operations.
             <br /><br />
             The founding team remains actively involved in product development, engineering and day-to-day company operations, with each founder leading a primary area of the business.
           </p>
         </motion.div>
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {team.map((member, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 32 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{
-                duration: 0.5,
-                delay: 0.1 + i * 0.1,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="group relative overflow-hidden flex flex-col rounded-xl"
-              style={{
-                background: "var(--glass-bg)",
-                backdropFilter: "blur(20px)",
-                WebkitBackdropFilter: "blur(20px)",
-                border: "1px solid var(--glass-border)",
-              }}
-            >
-              {/* Top accent strip */}
-              <div
-                className="h-1 w-full opacity-70 group-hover:opacity-100 transition-opacity duration-300"
-                style={{
-                  background: `linear-gradient(90deg, ${member.accent}, transparent)`,
-                }}
-              />
-
-              <div className="p-6 sm:p-7 flex flex-col gap-4 flex-1">
-                {/* Avatar */}
-                <div
-                  className="size-16 rounded-full overflow-hidden ring-2 ring-offset-2 ring-offset-transparent flex items-center justify-center shrink-0"
-                  style={{ boxShadow: `0 0 0 2px ${member.accent}66`, backgroundColor: `${member.accent}20` }}
-                >
-                  {member.image ? (
-                    <Image
-                      src={member.image}
-                      alt={member.name}
-                      width={64}
-                      height={64}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  ) : (
-                    <span className="font-heading font-bold text-xl text-foreground" style={{ color: member.accent }}>
-                      {member.initials}
-                    </span>
-                  )}
-                </div>
-
-                {/* Name & Role Header */}
-                <div className="flex flex-col gap-1.5">
-                  <h3 className="text-lg font-bold font-heading text-foreground tracking-tight">
-                    {member.name}
-                  </h3>
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span
-                      className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold font-heading tracking-wide border"
-                      style={{
-                        color: member.accent,
-                        backgroundColor: `${member.accent}14`,
-                        borderColor: `${member.accent}33`,
-                      }}
-                    >
-                      {member.primaryRole || member.role}
-                    </span>
-                    {member.secondaryRole && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium text-foreground/75 bg-foreground/5 border border-foreground/10">
-                        {member.secondaryRole}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Executive & Statutory Roles */}
-                {member.executiveRoles && member.executiveRoles.length > 0 ? (
-                  <div className="flex flex-col gap-2 pt-2 border-t border-border/40 flex-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-foreground/45 font-heading">
-                      Executive &amp; Statutory Roles
-                    </span>
-                    <ul className="space-y-1.5">
-                      {member.executiveRoles.map((roleText, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-xs text-foreground/75 leading-relaxed font-sans">
-                          <span
-                            className="size-1.5 rounded-full mt-1.5 shrink-0"
-                            style={{ backgroundColor: member.accent }}
-                          />
-                          <span>{roleText}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : (
-                  <p className="text-foreground/55 text-sm leading-relaxed font-sans flex-1 whitespace-pre-line">
-                    {member.bio}
-                  </p>
-                )}
-
-                {/* Socials / Links - Single Row */}
-                <div className="grid grid-cols-3 gap-1.5 pt-3 border-t border-border/40 mt-auto">
-                  {member.social.linkedin && (
-                    <a
-                      href={member.social.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-1 py-1.5 px-1 rounded-md text-[11px] font-medium text-foreground/80 hover:text-foreground hover:bg-foreground/5 border border-foreground/10 transition-colors whitespace-nowrap"
-                      aria-label={`${member.name} LinkedIn`}
-                    >
-                      <FaLinkedin className="size-3 text-[#0A66C2] shrink-0" />
-                      <span>LinkedIn</span>
-                    </a>
-                  )}
-                  {member.social.github && (
-                    <a
-                      href={member.social.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-1 py-1.5 px-1 rounded-md text-[11px] font-medium text-foreground/80 hover:text-foreground hover:bg-foreground/5 border border-foreground/10 transition-colors whitespace-nowrap"
-                      aria-label={`${member.name} GitHub`}
-                    >
-                      <FaGithub className="size-3 shrink-0" />
-                      <span>GitHub</span>
-                    </a>
-                  )}
-                  {member.social.email && (
-                    <a
-                      href={`mailto:${member.social.email}`}
-                      className="flex items-center justify-center gap-1 py-1.5 px-1 rounded-md text-[11px] font-medium text-foreground/80 hover:text-foreground hover:bg-foreground/5 border border-foreground/10 transition-colors whitespace-nowrap"
-                      aria-label={`${member.name} Email`}
-                      title={member.social.email}
-                    >
-                      <FaEnvelope className="size-2.5 text-foreground/60 shrink-0" />
-                      <span>Email</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
+        <div className="grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+          {team.map((m, i) => (
+            <MemberCard key={m.name} member={m} i={i} inView={inView} />
           ))}
         </div>
 
-        {/* Advisor Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col gap-4 mt-24 mb-10 max-w-3xl"
-        >
-          <h2 className="font-heading tracking-tighter text-3xl md:text-4xl font-bold text-foreground">
-            Advisor
-          </h2>
-        </motion.div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {advisors.map((member, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{
-                duration: 0.5,
-                delay: 0.1 + i * 0.1,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="group relative overflow-hidden flex flex-col rounded-xl"
-              style={{
-                background: "var(--glass-bg)",
-                backdropFilter: "blur(20px)",
-                WebkitBackdropFilter: "blur(20px)",
-                border: "1px solid var(--glass-border)",
-              }}
+        {/* Advisor: a compact horizontal cards, two to a row */}
+        <h2 className="mb-8 mt-24 font-heading text-3xl font-bold tracking-tighter text-foreground md:text-4xl">Advisor</h2>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        {advisors.map((a) => (
+          <motion.div
+            key={a.name}
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div
+              className="grid h-full items-center gap-5 overflow-hidden rounded-[28px] p-5 sm:grid-cols-[130px_1fr] sm:gap-6"
+              style={{ background: `linear-gradient(120deg, ${a.accent}26, rgba(255,255,255,0.03) 60%)` }}
             >
-              {/* Top accent strip */}
-              <div
-                className="h-1 w-full opacity-70 group-hover:opacity-100 transition-opacity duration-300"
-                style={{
-                  background: `linear-gradient(90deg, ${member.accent}, transparent)`,
-                }}
-              />
-
-              <div className="p-6 sm:p-7 flex flex-col gap-4 flex-1">
-                {/* Avatar */}
-                <div
-                  className="size-16 rounded-full overflow-hidden ring-2 ring-offset-2 ring-offset-transparent flex items-center justify-center shrink-0"
-                  style={{ boxShadow: `0 0 0 2px ${member.accent}66`, backgroundColor: `${member.accent}20` }}
-                >
-                  {member.image ? (
-                    <Image
-                      src={member.image}
-                      alt={member.name}
-                      width={64}
-                      height={64}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  ) : (
-                    <span className="font-heading font-bold text-xl text-foreground" style={{ color: member.accent }}>
-                      {member.initials}
-                    </span>
-                  )}
-                </div>
-
-                {/* Name & Role Header */}
-                <div className="flex flex-col gap-1.5">
-                  <h3 className="text-lg font-bold font-heading text-foreground tracking-tight">
-                    {member.name}
-                  </h3>
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span
-                      className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold font-heading tracking-wide border"
-                      style={{
-                        color: member.accent,
-                        backgroundColor: `${member.accent}14`,
-                        borderColor: `${member.accent}33`,
-                      }}
-                    >
-                      {member.primaryRole || member.role}
-                    </span>
-                    {member.secondaryRole && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium text-foreground/75 bg-foreground/5 border border-foreground/10">
-                        {member.secondaryRole}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <p className="text-foreground/60 text-xs sm:text-sm leading-relaxed font-sans flex-1 whitespace-pre-line">
-                  {member.bio}
-                </p>
-
-                {/* Socials / Website */}
-                <div className="flex items-center flex-wrap gap-2 pt-3 border-t border-border/40 mt-auto">
-                  {member.social.website && (
-                    <a
-                      href={member.social.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium hover:underline transition-colors border border-foreground/10 bg-foreground/5"
-                      style={{ color: member.accent }}
-                      aria-label="MBSTU Faculty Profile"
-                    >
-                      MBSTU Faculty Profile &rarr;
-                    </a>
-                  )}
-                </div>
+              <div className="relative mx-auto aspect-[4/5] w-full max-w-[130px] overflow-hidden rounded-[20px]">
+                <Image src={a.image} alt={a.name} fill sizes="130px" className="object-cover object-top" />
               </div>
-            </motion.div>
-          ))}
+              <div className="flex flex-col gap-3">
+                <span className="font-code text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: a.accent }}>
+                  {a.primaryRole} · {a.secondaryRole}
+                </span>
+                <h3 className="font-display text-xl font-semibold tracking-[-0.03em] text-foreground md:text-2xl">{a.name}</h3>
+                <p className="whitespace-pre-line font-sans text-[13px] leading-relaxed text-foreground/65">{a.bio}</p>
+                {a.social.website && (
+                  <a
+                    href={a.social.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="MBSTU Faculty Profile"
+                    className="group inline-flex w-fit items-center gap-2 rounded-full bg-foreground/10 px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background"
+                  >
+                    MBSTU Faculty Profile
+                    <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        ))}
         </div>
       </div>
     </section>

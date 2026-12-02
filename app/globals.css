@@ -13,36 +13,70 @@
   --color-card-foreground: var(--card-foreground);
   --color-border: var(--border);
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, system-ui, sans-serif;
-  --font-heading: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, system-ui, sans-serif;
+  /* Inter (body) + Inter Tight (display headings): modern SaaS grotesque */
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-heading: var(--font-inter-tight), var(--font-inter), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-sf: var(--font-inter-tight), var(--font-inter), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, system-ui, sans-serif;
   --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: var(--font-space-grotesk), var(--font-inter-tight), system-ui, sans-serif;
+  --font-code: var(--font-space-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @layer base {
   :root {
-    /* Light mode */
+    /* Light mode — Pure Gaussian Frosted Glass */
     --background: #F8FAFC;
     --foreground: #0A0A0A;
     --accent: #3B82F6;
     --accent-foreground: #ffffff;
     --card: #ffffff;
     --card-foreground: #0A0A0A;
-    --border: rgba(0,0,0,0.08);
-    --glass-bg: rgba(0,0,0,0.03);
-    --glass-border: rgba(0,0,0,0.07);
+    --border: rgba(15, 23, 42, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.36);
+    --glass-border: rgba(15, 23, 42, 0.08);
+
+    /* Pure Gaussian Blur Glass Tokens (Light) — flat sheer alpha, zero gradient/saturation distortion */
+    --nav-glass-bg: rgba(255, 255, 255, 0.34);
+    --nav-glass-bg-scrolled: rgba(255, 255, 255, 0.52);
+    --nav-glass-border: rgba(15, 23, 42, 0.08);
+    --nav-glass-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.65),
+      0 8px 32px -8px rgba(15, 23, 42, 0.08);
+    --nav-glass-shadow-scrolled:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.75),
+      0 12px 36px -8px rgba(15, 23, 42, 0.12);
   }
 
   .dark {
-    /* Dark / Obsidian mode */
-    --background: #0A0A0A;
+    /* Dark mode — Pure Gaussian Smoked Glass */
+    --background: #06080F;
     --foreground: #F8FAFC;
     --accent: #3B82F6;
     --accent-foreground: #ffffff;
-    --card: #111113;
+    --card: #0D101B;
     --card-foreground: #F8FAFC;
-    --border: rgba(255,255,255,0.07);
-    --glass-bg: rgba(255,255,255,0.04);
-    --glass-border: rgba(255,255,255,0.06);
+    --border: rgba(255, 255, 255, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.10);
+
+    /* Pure Gaussian Blur Glass Tokens (Dark) — ultra-sheer neutral alpha so Gaussian blur dominates */
+    --nav-glass-bg: rgba(255, 255, 255, 0.035);
+    --nav-glass-bg-scrolled: rgba(10, 12, 20, 0.28);
+    --nav-glass-border: rgba(255, 255, 255, 0.10);
+    --nav-glass-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.10),
+      0 8px 32px -8px rgba(0, 0, 0, 0.38);
+    --nav-glass-shadow-scrolled:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+      0 14px 40px -8px rgba(0, 0, 0, 0.52);
+  }
+
+  :root {
+    --brand-1: #1b2cee;
+    --brand-2: #7c4efb;
+    --brand-3: #ce6bfc;
+    --brand-cyan: #41ccfb;
+    --gradient-brand: linear-gradient(102deg, #3B82F6 0%, #672FFC 48%, #CE6BFC 85%, #41CCFB 100%);
   }
 }
 
@@ -54,7 +88,7 @@
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 6rem;
     scrollbar-width: thin;
     scrollbar-color: #27272a transparent;
   }
@@ -66,17 +100,68 @@
     font-feature-settings: "kern", "liga", "calt";
     letter-spacing: -0.015em;
   }
-  /* Remove all generic box-shadows */
-  *, *::before, *::after {
-    box-shadow: none !important;
-  }
+}
+
+/* Overview stat numbers: gradient text flips to solid when the card inverts on hover */
+.invert-num {
+  transition: color 0.5s ease;
+}
+.group:hover .invert-num {
+  background-image: none;
+  -webkit-text-fill-color: var(--background);
+  color: var(--background);
+}
+
+/* Remove generic box-shadows everywhere except opted-in glass & elevated elements */
+*:not(.allow-shadow):not(.glass-pill):not(.glass-deep):not(.glass-deep-scrolled):not(.glass-panel):not(.allow-shadow *),
+*:not(.allow-shadow):not(.glass-pill):not(.glass-deep):not(.glass-deep-scrolled):not(.glass-panel):not(.allow-shadow *)::before,
+*:not(.allow-shadow):not(.glass-pill):not(.glass-deep):not(.glass-deep-scrolled):not(.glass-panel):not(.allow-shadow *)::after {
+  box-shadow: none !important;
 }
 
 @layer utilities {
+  .glass-deep {
+    /* Gaussian blur via Tailwind utility: raw backdrop-filter gets stripped by the CSS build */
+    @apply backdrop-blur-[24px];
+    background: var(--nav-glass-bg);
+    border: 1px solid var(--nav-glass-border);
+    box-shadow: var(--nav-glass-shadow);
+  }
+
+  .glass-deep-scrolled {
+    @apply backdrop-blur-[32px];
+    background: var(--nav-glass-bg-scrolled);
+    border: 1px solid var(--nav-glass-border);
+    box-shadow: var(--nav-glass-shadow-scrolled);
+  }
+
+  .glass-pill {
+    @apply backdrop-blur-[24px];
+    background: var(--nav-glass-bg);
+    border: 1px solid var(--nav-glass-border);
+    box-shadow: var(--nav-glass-shadow);
+  }
+
+  .glass-panel {
+    @apply backdrop-blur-[32px];
+    background: rgba(10, 13, 22, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+      0 28px 90px -20px rgba(0, 0, 0, 0.6);
+  }
+
+  .text-gradient-brand {
+    background-image: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
   .glass {
+    @apply backdrop-blur-[20px];
     background: var(--glass-bg);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--glass-border);
   }
 
@@ -97,6 +182,11 @@
   33%  { transform: translate(1%, 0.5%) rotate(0.3deg); }
   66%  { transform: translate(-0.5%, 1%) rotate(-0.2deg); }
   100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes stripProgress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
 }
 
 @keyframes marquee {
