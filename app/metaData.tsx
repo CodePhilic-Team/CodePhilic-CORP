@@ -144,24 +144,24 @@ export const metadata: Metadata = {
 
   // Icons
   icons: {
-    icon: { url: "/favicon.ico?v=2", sizes: "32x32", type: "image/x-icon" },
-    apple: "/apple-touch-icon.png?v=2",
+    icon: { url: "/favicon.ico?v=3", sizes: "32x32", type: "image/x-icon" },
+    apple: "/apple-touch-icon.png?v=3",
     other: [
       {
         rel: "icon",
         type: "image/png",
         sizes: "32x32",
-        url: "/favicon-32x32.png?v=2",
+        url: "/favicon-32x32.png?v=3",
       },
       {
         rel: "icon",
         type: "image/png",
         sizes: "16x16",
-        url: "/favicon-16x16.png?v=2",
+        url: "/favicon-16x16.png?v=3",
       },
       {
         rel: "mask-icon",
-        url: "/CodePhilic.jpg",
+        url: "/logo/CodePhilic_logo_vector.svg",
         color: "#3B82F6",
       },
     ],
@@ -176,8 +176,8 @@ export const organizationStructuredData = {
   name: "CodePhilic Limited",
   alternateName: ["CodePhilic", "CodePhilic Ltd"],
   url: "https://codephilic.com",
-  logo: "https://codephilic.com/CodePhilic.jpg",
-  image: "https://codephilic.com/CodePhilic.jpg",
+  logo: "https://codephilic.com/logo/CodePhilic_logo_512.png",
+  image: "https://codephilic.com/logo/CodePhilic_logo_512.png",
   description:
     "CodePhilic Limited is a Bangladesh-based technology company building scalable SaaS and AI products while developing custom digital systems for organizations, institutions and businesses.",
   address: {
@@ -614,7 +614,7 @@ export const companyInfo = {
   description:
     "CodePhilic builds scalable SaaS and AI products while helping organizations transform their operations through custom digital systems.",
   website: "https://codephilic.com",
-  logo: "https://codephilic.com/CodePhilic.jpg",
+  logo: "https://codephilic.com/logo/CodePhilic_logo_512.png",
   email: "contact@codephilic.com",
   supportEmail: "support@codephilic.com",
   foundersEmail: "founders@codephilic.com",

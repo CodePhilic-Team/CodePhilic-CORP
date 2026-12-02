@@ -83,14 +83,15 @@ export function Footer() {
           <div className="col-span-1 sm:col-span-2">
             <Link href="/" className="flex items-center gap-2 mb-4">
               <Image
-                src="/CodePhilic.jpg"
+                src="/logo/CodePhilic_logo_vector.svg"
                 alt="CodePhilic Logo"
-                width={32}
-                height={32}
-                className="rounded-lg shadow-sm object-cover"
+                width={36}
+                height={40}
+                unoptimized
+                className="h-10 w-auto"
               />
-              <span className="font-heading font-semibold text-xl tracking-tight text-slate-900 dark:text-white">
-                CodePhilic Limited
+              <span className="font-heading text-xl font-bold tracking-[0.02em] text-slate-900 dark:text-white">
+                CODEPHILIC <span className="font-medium text-slate-500 dark:text-white/60">Limited</span>
               </span>
             </Link>
             <p className="text-slate-500 dark:text-[#94A3B8] max-w-xs text-sm leading-relaxed mb-4">
