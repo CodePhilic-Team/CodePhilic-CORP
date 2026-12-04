@@ -238,7 +238,7 @@ export function exportCsv(data: InvoiceData, filename: string): void {
   const csvContent = [
     `"${data.meta.documentType === 'FINANCIAL_ESTIMATE' ? 'Estimate' : 'Invoice'} Number","${data.meta.invoiceNumber}"`,
     `"${data.meta.documentType === 'FINANCIAL_ESTIMATE' ? 'Submission Date' : 'Issue Date'}","${toDMY(data.meta.issueDate)}"`,
-    ...(data.meta.documentType === 'FINANCIAL_ESTIMATE' ? [] : [`"Due Date","${toDMY(data.meta.dueDate)}"`]),
+    ...(data.meta.documentType === 'FINANCIAL_ESTIMATE' || !data.meta.dueDate?.trim() ? [] : [`"Due Date","${toDMY(data.meta.dueDate)}"`]),
     `"Client","${data.client.companyName}"`,
     `"Currency","${data.meta.currency}"`,
     '',
@@ -274,7 +274,7 @@ export async function copyShareText(data: InvoiceData): Promise<boolean> {
 CODEPHILIC LIMITED - ${data.meta.documentType === 'FINANCIAL_ESTIMATE' ? 'FINANCIAL ESTIMATE' : 'INVOICE'} ${data.meta.invoiceNumber}
 ----------------------------------------
 To: ${data.client.companyName} (${data.client.contactPerson || 'Accounts'})
-${data.meta.documentType === 'FINANCIAL_ESTIMATE' ? `Submission Date: ${toDMY(data.meta.issueDate)}` : `Date: ${toDMY(data.meta.issueDate)} | Due: ${toDMY(data.meta.dueDate)}`}
+${data.meta.documentType === 'FINANCIAL_ESTIMATE' ? `Submission Date: ${toDMY(data.meta.issueDate)}` : `Date: ${toDMY(data.meta.issueDate)}${data.meta.dueDate?.trim() ? ` | Due: ${toDMY(data.meta.dueDate)}` : ''}`}
 Status: ${data.meta.status}
 Total Amount: ${data.meta.currencySymbol}${grandTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${data.meta.currency}
 
@@ -285,11 +285,19 @@ ${data.items.map((it, idx) => {
   return `${idx + 1}. ${it.title} (${it.quantity}${it.unit ? ' ' + it.unit : ''}${rateStr}) = ${data.meta.currencySymbol}${itemTotal.toLocaleString()}`;
 }).join('\n')}
 
-Bank Details:
-Bank: ${data.payment.bankName}
-A/C Name: ${data.payment.accountName}
-A/C No: ${data.payment.accountNumber}
-SWIFT: ${data.payment.swiftBic}
+${data.meta.paymentMethodType === 'none'
+  ? ''
+  : data.meta.paymentMethodType === 'cash'
+    ? 'Payment Method: Cash'
+    : data.meta.paymentMethodType === 'mobile'
+      ? [
+          'Mobile Banking:',
+          data.payment.mobileProvider ? `Provider: ${data.payment.mobileProvider}` : '',
+          data.payment.mobileAccountType ? `Account Type: ${data.payment.mobileAccountType}` : '',
+          data.payment.mobileNumber ? `Account Number: ${data.payment.mobileNumber}` : '',
+          data.payment.mobileTransactionId?.trim() ? `Transaction ID: ${data.payment.mobileTransactionId}` : '',
+        ].filter(Boolean).join('\n')
+      : `Bank Details:\nBank: ${data.payment.bankName}\nA/C Name: ${data.payment.accountName}\nA/C No: ${data.payment.accountNumber}\nSWIFT: ${data.payment.swiftBic}`}
 
 CodePhilic Limited | "We Architect Imagination"
 https://codephilic.com

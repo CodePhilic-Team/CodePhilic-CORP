@@ -239,6 +239,30 @@ export default function InvoicePreview({ invoice }: InvoicePreviewProps) {
                     {company.cityCountry && <span>, {company.cityCountry}</span>}
                     <br />
                     <span>{company.email}</span>
+                    {(company.website || 'www.codephilic.com') && (
+                      <>
+                        {company.email && <br />}
+                        <a
+                          href={
+                            company.website
+                              ? company.website.startsWith('http')
+                                ? company.website
+                                : `https://${company.website}`
+                              : 'https://www.codephilic.com'
+                          }
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-slate-800 hover:text-blue-700 underline decoration-slate-300 underline-offset-2"
+                        >
+                          {(() => {
+                            const raw = (company.website || 'www.codephilic.com')
+                              .replace(/^https?:\/\//, '')
+                              .replace(/\/+$/, '');
+                            return raw === 'codephilic.com' ? 'www.codephilic.com' : raw;
+                          })()}
+                        </a>
+                      </>
+                    )}
                     {company.regNo && (
                       <>
                         <br />
@@ -283,7 +307,7 @@ export default function InvoicePreview({ invoice }: InvoicePreviewProps) {
                       </span>
                       <span className="font-medium text-slate-700">{formatDateDMY(meta.issueDate)}</span>
                     </div>
-                    {!isReceipt && !isEstimate && (
+                    {!isReceipt && !isEstimate && meta.dueDate?.trim() && (
                       <div>
                         <span className="text-black">Due: </span>
                         <span className="font-medium text-slate-700">{formatDateDMY(meta.dueDate)}</span>
@@ -383,14 +407,46 @@ export default function InvoicePreview({ invoice }: InvoicePreviewProps) {
                     {meta.paymentMethodType !== 'none' && (
                       <>
                         {meta.paymentMethodType === 'cash' ? (
-                          <div className="bg-emerald-50/60 border border-emerald-200/80 rounded-lg p-2.5 text-xs">
+                          <div className="text-xs">
                             <div className="text-[11px] font-semibold text-emerald-900 uppercase tracking-wider flex items-center gap-1.5">
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                               Method: Cash
                             </div>
                           </div>
+                        ) : meta.paymentMethodType === 'mobile' ? (
+                          <div className="text-xs space-y-1">
+                            <div className="font-semibold text-slate-800 text-[10px] uppercase tracking-wider">
+                              Mobile Banking
+                            </div>
+                            <div className="space-y-0.5 text-[11px] text-slate-700">
+                              {payment.mobileProvider && (
+                                <div>
+                                  <span className="text-black">Provider: </span>
+                                  <span className="font-medium text-slate-800">{payment.mobileProvider}</span>
+                                </div>
+                              )}
+                              {payment.mobileAccountType && (
+                                <div>
+                                  <span className="text-black">Account Type: </span>
+                                  <span className="font-medium text-slate-800">{payment.mobileAccountType}</span>
+                                </div>
+                              )}
+                              {payment.mobileNumber && (
+                                <div>
+                                  <span className="text-black">Account Number: </span>
+                                  <span className="font-mono font-medium text-slate-800">{payment.mobileNumber}</span>
+                                </div>
+                              )}
+                              {payment.mobileTransactionId?.trim() && (
+                                <div>
+                                  <span className="text-black">Transaction ID: </span>
+                                  <span className="font-mono font-medium text-slate-800">{payment.mobileTransactionId}</span>
+                                </div>
+                              )}
+                            </div>
+                          </div>
                         ) : (
-                          <div className="bg-slate-50/80 border border-slate-200/80 rounded-lg p-2.5 text-xs space-y-1">
+                          <div className="text-xs space-y-1">
                             <div className="font-semibold text-slate-800 text-[10px] uppercase tracking-wider">
                               Bank Information
                             </div>
@@ -505,47 +561,109 @@ export default function InvoicePreview({ invoice }: InvoicePreviewProps) {
               </div>
             </div>
 
-            {/* Bottom Locked Footer: Notes & Authorized Signature (Anchored cleanly at A4 bottom) */}
-            <div className="relative z-10 pt-4 mt-auto border-t border-slate-200 page-break-inside-avoid shrink-0">
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-end">
-                <div className="sm:col-span-8 text-[11px] text-black">
-                  {meta.generationMode !== 'manual' ? (
-                    meta.showGeneratedNote === false ? null : (
-                    <div>
-                      <div className="font-semibold text-slate-700 text-[10px] uppercase tracking-wider mb-0.5">
-                        Note
+            {/* Bottom Locked Footer: Verified & Authorized Signatures + One-Line Note */}
+            <div className="relative z-10 pt-4 mt-auto border-t border-slate-200 page-break-inside-avoid shrink-0 space-y-3">
+              {/* Signature Row: Verified By (Left), CPO Verified By (Center, Estimate only) & Authorized By (Right) */}
+              {(meta.showVerifiedBy !== false ||
+                (isEstimate && meta.showCpoVerifiedBy !== false) ||
+                meta.showAuthorizedBy !== false) && (
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+                {/* Verified By */}
+                {meta.showVerifiedBy !== false && (
+                <div className="flex flex-col items-start">
+                  {meta.generationMode === 'manual' ? (
+                    <div className="flex flex-col items-start">
+                      <div className="text-[10px] uppercase tracking-wider font-semibold text-black mb-1 text-left w-full">
+                        Verified by
                       </div>
-                      <p className="text-black leading-relaxed text-[11px]">
-                        {isEstimate
-                          ? 'This is a computer-generated estimate, not a tax invoice. Figures are indicative. No payment is due until the estimate is accepted.'
-                          : 'This is a computer-generated document. No signature is required.'}
-                      </p>
-                    </div>
-                    )
-                  ) : meta.notes ? (
-                    <div>
-                      <div className="font-semibold text-slate-700 text-[10px] uppercase tracking-wider mb-0.5">
-                        Note
+                      {/* min-height (not height): print CSS forces `div { height: auto !important }`, which would collapse this signing space */}
+                      <div className={isEstimate ? 'w-40' : 'w-44'} style={{ minHeight: '3rem' }} />
+                      <div className={`${isEstimate ? 'w-40' : 'w-44'} border-b border-slate-400 pb-1 mb-1 text-left font-medium text-slate-700 text-[11px]`}>
+                        Signature &amp; Seal
                       </div>
-                      <p className="whitespace-pre-line leading-relaxed">{meta.notes}</p>
+                      <div className="text-[10px] text-black font-normal">
+                        {company.name || 'CodePhilic Limited'}
+                      </div>
                     </div>
-                  ) : null}
+                  ) : (
+                    <div className="flex flex-col items-start text-left">
+                      <div className="text-[10px] uppercase tracking-wider font-semibold text-black mb-0.5">
+                        Verified by
+                      </div>
+                      {/* min-height (not height): print CSS forces `div { height: auto !important }` */}
+                      <div className={isEstimate ? 'w-40' : 'w-48'} style={{ minHeight: '2.5rem' }} />
+                      <div className={`${isEstimate ? 'w-40' : 'w-48'} border-b border-slate-300 pb-1 mb-1 font-semibold text-slate-900 text-xs`}>
+                        {meta.verifiedByName || 'Verified Signatory'}
+                      </div>
+                      {meta.verifiedByRole && (
+                        <div className="text-[10px] text-black font-medium">
+                          {meta.verifiedByRole}
+                        </div>
+                      )}
+                      <div className="text-[10px] text-black font-normal">
+                        {company.name || 'CodePhilic Limited'}
+                      </div>
+                    </div>
+                  )}
                 </div>
+                )}
 
-                {/* Signature Block */}
-                <div className="sm:col-span-4 flex flex-col justify-end items-start sm:items-end">
+                {/* Verified By — CPO (Financial Estimate only) */}
+                {isEstimate && meta.showCpoVerifiedBy !== false && (
+                  <div className="flex flex-col items-start sm:items-center">
+                    {meta.generationMode === 'manual' ? (
+                      <div className="flex flex-col items-start sm:items-center text-left sm:text-center">
+                        <div className="text-[10px] uppercase tracking-wider font-semibold text-black mb-1 w-full">
+                          Verified by
+                        </div>
+                        <div className="w-40" style={{ minHeight: '3rem' }} />
+                        <div className="w-40 border-b border-slate-400 pb-1 mb-1 font-medium text-slate-700 text-[11px]">
+                          Signature &amp; Seal
+                        </div>
+                        <div className="text-[10px] text-black font-medium">
+                          {meta.cpoVerifiedByRole ?? 'CPO'}
+                        </div>
+                        <div className="text-[10px] text-black font-normal">
+                          {company.name || 'CodePhilic Limited'}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="flex flex-col items-start sm:items-center text-left sm:text-center">
+                        <div className="text-[10px] uppercase tracking-wider font-semibold text-black mb-0.5">
+                          Verified by
+                        </div>
+                        <div className="w-40" style={{ minHeight: '2.5rem' }} />
+                        <div className="w-40 border-b border-slate-300 pb-1 mb-1 font-semibold text-slate-900 text-xs">
+                          {meta.cpoVerifiedByName || 'Verified Signatory'}
+                        </div>
+                        {(meta.cpoVerifiedByRole ?? 'CPO') && (
+                          <div className="text-[10px] text-black font-medium">
+                            {meta.cpoVerifiedByRole ?? 'CPO'}
+                          </div>
+                        )}
+                        <div className="text-[10px] text-black font-normal">
+                          {company.name || 'CodePhilic Limited'}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Authorized By */}
+                {meta.showAuthorizedBy !== false && (
+                <div className={`flex flex-col justify-end items-start sm:items-end ${meta.showVerifiedBy === false && (!isEstimate || meta.showCpoVerifiedBy === false) ? 'sm:ml-auto' : ''}`}>
                   {meta.generationMode === 'manual' ? (
                     <div className="flex flex-col items-center sm:items-end">
                       <div className="text-[10px] uppercase tracking-wider font-semibold text-black mb-1 text-center sm:text-right w-full">
                         Authorized by
                       </div>
                       {/* min-height (not height): print CSS forces `div { height: auto !important }`, which would collapse this signing space */}
-                      <div className="w-44" style={{ minHeight: '3rem' }} />
-                      <div className="w-44 border-b border-slate-400 pb-1 mb-1 text-center sm:text-right font-medium text-slate-700 text-[11px]">
+                      <div className={isEstimate ? 'w-40' : 'w-44'} style={{ minHeight: '3rem' }} />
+                      <div className={`${isEstimate ? 'w-40' : 'w-44'} border-b border-slate-400 pb-1 mb-1 text-center sm:text-right font-medium text-slate-700 text-[11px]`}>
                         Signature &amp; Seal
                       </div>
                       <div className="text-[10px] text-black font-normal">
-                        CodePhilic Limited
+                        {company.name || 'CodePhilic Limited'}
                       </div>
                     </div>
                   ) : (
@@ -554,8 +672,8 @@ export default function InvoicePreview({ invoice }: InvoicePreviewProps) {
                         Authorized by
                       </div>
                       {/* min-height (not height): print CSS forces `div { height: auto !important }` */}
-                      <div className="w-48" style={{ minHeight: '2.5rem' }} />
-                      <div className="w-48 border-b border-slate-300 pb-1 mb-1 font-semibold text-slate-900 text-xs">
+                      <div className={isEstimate ? 'w-40' : 'w-48'} style={{ minHeight: '2.5rem' }} />
+                      <div className={`${isEstimate ? 'w-40' : 'w-48'} border-b border-slate-300 pb-1 mb-1 font-semibold text-slate-900 text-xs`}>
                         {meta.signatoryName || 'Authorized Signatory'}
                       </div>
                       {meta.signatoryRole && (
@@ -564,12 +682,33 @@ export default function InvoicePreview({ invoice }: InvoicePreviewProps) {
                         </div>
                       )}
                       <div className="text-[10px] text-black font-normal">
-                        CodePhilic Limited
+                        {company.name || 'CodePhilic Limited'}
                       </div>
                     </div>
                   )}
                 </div>
+                )}
               </div>
+              )}
+
+              {/* One-line Footer Note */}
+              {(() => {
+                const noteText =
+                  meta.generationMode !== 'manual'
+                    ? meta.showGeneratedNote === false
+                      ? ''
+                      : isEstimate
+                        ? 'This is a computer-generated estimate, not a tax invoice. Figures are indicative. No payment is due until the estimate is accepted.'
+                        : 'This is a computer-generated document. No signature is required.'
+                    : meta.notes || '';
+                if (!noteText.trim()) return null;
+                return (
+                  <div className="pt-2.5 border-t border-slate-200/80 text-[10px] text-slate-600 text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                    <span className="font-semibold uppercase tracking-wider text-slate-700 mr-1.5">Note:</span>
+                    <span className="text-black">{noteText.replace(/\s*\n+\s*/g, ' ')}</span>
+                  </div>
+                );
+              })()}
             </div>
           </div>
         </div>

@@ -13,6 +13,10 @@ import {
   Receipt,
   Calendar,
   Calculator,
+  Landmark,
+  Smartphone,
+  Banknote,
+  EyeOff,
 } from 'lucide-react';
 import { InvoiceData, InvoiceItem, SUPPORTED_CURRENCIES, InvoiceStatus, DocumentType } from '@/types/invoice';
 import { DEFAULT_SIGNATORY_NAMES, DEFAULT_SIGNATORY_TITLES } from '@/utils/invoiceDefaults';
@@ -1081,7 +1085,13 @@ export default function InvoiceEditor({ invoice, setInvoice }: InvoiceEditorProp
             <div className="flex items-center gap-2">
               <span>Payment Details & Settlement</span>
               <span className="text-[10px] font-normal px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
-                {meta.paymentMethodType === 'cash' ? 'Cash' : meta.paymentMethodType === 'none' ? 'Hidden' : 'Bank'}
+                {meta.paymentMethodType === 'mobile'
+                  ? 'Mobile Banking'
+                  : meta.paymentMethodType === 'cash'
+                    ? 'Cash'
+                    : meta.paymentMethodType === 'none'
+                      ? 'Hidden'
+                      : 'Bank'}
               </span>
             </div>
             <div className="text-slate-400">
@@ -1096,39 +1106,54 @@ export default function InvoiceEditor({ invoice, setInvoice }: InvoiceEditorProp
                 <label className="text-xs font-medium text-slate-700 block mb-1.5">
                   Payment Method on Invoice
                 </label>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <button
                     type="button"
                     onClick={() => updateMeta('paymentMethodType', 'bank')}
-                    className={`px-3 py-2 rounded-lg border text-xs font-medium transition-all text-center ${
+                    className={`px-2.5 py-2 rounded-lg border text-xs font-medium transition-all flex items-center justify-center gap-1.5 ${
                       (meta.paymentMethodType === 'bank' || !meta.paymentMethodType)
                         ? 'border-blue-500 bg-blue-50 text-blue-700 shadow-xs'
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
-                    ?? Bank / Wire
+                    <Landmark className="w-3.5 h-3.5 shrink-0" />
+                    <span>Bank / Wire</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updateMeta('paymentMethodType', 'mobile')}
+                    className={`px-2.5 py-2 rounded-lg border text-xs font-medium transition-all flex items-center justify-center gap-1.5 ${
+                      meta.paymentMethodType === 'mobile'
+                        ? 'border-pink-500 bg-pink-50 text-pink-700 shadow-xs'
+                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    <Smartphone className="w-3.5 h-3.5 shrink-0" />
+                    <span>Mobile Banking</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => updateMeta('paymentMethodType', 'cash')}
-                    className={`px-3 py-2 rounded-lg border text-xs font-medium transition-all text-center ${
+                    className={`px-2.5 py-2 rounded-lg border text-xs font-medium transition-all flex items-center justify-center gap-1.5 ${
                       meta.paymentMethodType === 'cash'
                         ? 'border-emerald-500 bg-emerald-50 text-emerald-800 shadow-xs'
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
-                    ?? Cash Handover
+                    <Banknote className="w-3.5 h-3.5 shrink-0" />
+                    <span>Cash Handover</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => updateMeta('paymentMethodType', 'none')}
-                    className={`px-3 py-2 rounded-lg border text-xs font-medium transition-all text-center ${
+                    className={`px-2.5 py-2 rounded-lg border text-xs font-medium transition-all flex items-center justify-center gap-1.5 ${
                       meta.paymentMethodType === 'none'
                         ? 'border-slate-400 bg-slate-100 text-slate-800 shadow-xs'
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
-                    ?? Do Not Show
+                    <EyeOff className="w-3.5 h-3.5 shrink-0" />
+                    <span>Do Not Show</span>
                   </button>
                 </div>
               </div>
@@ -1167,6 +1192,59 @@ export default function InvoiceEditor({ invoice, setInvoice }: InvoiceEditorProp
                         onChange={(e) => updatePayment('accountNumber', e.target.value)}
                         placeholder="e.g. 1503789211001"
                         className="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Mobile Banking Inputs */}
+              {meta.paymentMethodType === 'mobile' && (
+                <div className="space-y-3 pt-1">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-xs font-medium text-slate-700 block mb-1">Provider</label>
+                      <input
+                        type="text"
+                        value={payment.mobileProvider ?? ''}
+                        onChange={(e) => updatePayment('mobileProvider', e.target.value)}
+                        placeholder="e.g. bKash, Nagad, Rocket"
+                        className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-pink-500"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-xs font-medium text-slate-700 block mb-1">Account Type</label>
+                      <input
+                        type="text"
+                        value={payment.mobileAccountType ?? ''}
+                        onChange={(e) => updatePayment('mobileAccountType', e.target.value)}
+                        placeholder="e.g. Merchant, Personal, Agent"
+                        className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-pink-500"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-xs font-medium text-slate-700 block mb-1">Mobile / Account Number</label>
+                      <input
+                        type="text"
+                        value={payment.mobileNumber ?? ''}
+                        onChange={(e) => updatePayment('mobileNumber', e.target.value)}
+                        placeholder="e.g. 01XXXXXXXXX"
+                        className="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-pink-500"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-xs font-medium text-slate-700 block mb-1">Transaction ID</label>
+                      <input
+                        type="text"
+                        value={payment.mobileTransactionId ?? ''}
+                        onChange={(e) => updatePayment('mobileTransactionId', e.target.value)}
+                        placeholder="e.g. BGD8A7X2K9 (Optional)"
+                        className="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-pink-500"
                       />
                     </div>
                   </div>
@@ -1237,10 +1315,53 @@ export default function InvoiceEditor({ invoice, setInvoice }: InvoiceEditorProp
                 />
               </div>
 
+              {/* Signature Visibility Toggles */}
+              <div className="pt-2 border-t border-slate-100 space-y-2">
+                <label className="text-xs font-medium text-slate-700 block">Show Signature Blocks</label>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => updateMeta('showVerifiedBy', meta.showVerifiedBy === false)}
+                    className={`px-2.5 py-1 rounded-md border text-[11px] font-medium transition-colors ${
+                      meta.showVerifiedBy !== false
+                        ? 'border-blue-500 bg-blue-50 text-blue-700'
+                        : 'border-slate-200 bg-slate-50 text-slate-500 line-through'
+                    }`}
+                  >
+                    Verified By
+                  </button>
+                  {meta.documentType === 'FINANCIAL_ESTIMATE' && (
+                    <button
+                      type="button"
+                      onClick={() => updateMeta('showCpoVerifiedBy', meta.showCpoVerifiedBy === false)}
+                      className={`px-2.5 py-1 rounded-md border text-[11px] font-medium transition-colors ${
+                        meta.showCpoVerifiedBy !== false
+                          ? 'border-blue-500 bg-blue-50 text-blue-700'
+                          : 'border-slate-200 bg-slate-50 text-slate-500 line-through'
+                      }`}
+                    >
+                      Verified By (CPO)
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => updateMeta('showAuthorizedBy', meta.showAuthorizedBy === false)}
+                    className={`px-2.5 py-1 rounded-md border text-[11px] font-medium transition-colors ${
+                      meta.showAuthorizedBy !== false
+                        ? 'border-blue-500 bg-blue-50 text-blue-700'
+                        : 'border-slate-200 bg-slate-50 text-slate-500 line-through'
+                    }`}
+                  >
+                    Authorized By
+                  </button>
+                </div>
+              </div>
+
+              {meta.showAuthorizedBy !== false && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-xs font-medium text-slate-700">Name</label>
+                    <label className="text-xs font-medium text-slate-700">Authorized By (Name)</label>
                     <span className="text-[10px] text-slate-400">Custom / Select</span>
                   </div>
                   <div className="space-y-1.5">
@@ -1276,7 +1397,7 @@ export default function InvoiceEditor({ invoice, setInvoice }: InvoiceEditorProp
 
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-xs font-medium text-slate-700">Designation</label>
+                    <label className="text-xs font-medium text-slate-700">Authorized By (Designation)</label>
                     <span className="text-[10px] text-slate-400">Custom / Select</span>
                   </div>
                   <div className="space-y-1.5">
@@ -1315,6 +1436,57 @@ export default function InvoiceEditor({ invoice, setInvoice }: InvoiceEditorProp
                   </div>
                 </div>
               </div>
+              )}
+
+              {meta.showVerifiedBy !== false && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+                <div>
+                  <label className="text-xs font-medium text-slate-700 block mb-1">Verified By (Name)</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Accounts Officer (optional)"
+                    value={meta.verifiedByName || ''}
+                    onChange={(e) => updateMeta('verifiedByName', e.target.value)}
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-medium text-slate-700 block mb-1">Verified By (Designation)</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Finance & Accounts (optional)"
+                    value={meta.verifiedByRole || ''}
+                    onChange={(e) => updateMeta('verifiedByRole', e.target.value)}
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+              </div>
+              )}
+
+              {meta.documentType === 'FINANCIAL_ESTIMATE' && meta.showCpoVerifiedBy !== false && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+                  <div>
+                    <label className="text-xs font-medium text-slate-700 block mb-1">Verified By — CPO (Name)</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. CPO Name (optional)"
+                      value={meta.cpoVerifiedByName || ''}
+                      onChange={(e) => updateMeta('cpoVerifiedByName', e.target.value)}
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-medium text-slate-700 block mb-1">Verified By — CPO (Designation)</label>
+                    <input
+                      type="text"
+                      placeholder="CPO"
+                      value={meta.cpoVerifiedByRole ?? 'CPO'}
+                      onChange={(e) => updateMeta('cpoVerifiedByRole', e.target.value)}
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    />
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>

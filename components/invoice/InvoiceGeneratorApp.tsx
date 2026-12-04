@@ -27,6 +27,9 @@ export default function InvoiceGeneratorApp() {
             parsed.company.cityCountry = 'Bangladesh';
             parsed.company.regNo = 'RJSC Reg: C-213655/2026';
           }
+          if (parsed.company.email === 'contact@codephilic.com') {
+            parsed.company.email = 'finance@codephilic.com';
+          }
           if (parsed.meta?.signatoryName === 'Tanvir Hossain') {
             parsed.meta.signatoryName = 'Md. Rakibul Islam';
             parsed.meta.signatoryRole = 'CEO';
