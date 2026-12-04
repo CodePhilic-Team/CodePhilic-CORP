@@ -1,4 +1,5 @@
 import "./globals.css";
+import { Inter, Inter_Tight, Space_Grotesk, Space_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import {
   metadata,
@@ -11,6 +12,21 @@ import {
   faqStructuredData,
 } from "./metaData";
 
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], display: "swap" });
+const spaceMono = Space_Mono({ variable: "--font-space-mono", subsets: ["latin"], weight: ["400", "700"], display: "swap" });
+
 export { viewport };
 export { metadata };
 
@@ -20,7 +36,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${interTight.variable} ${spaceGrotesk.variable} ${spaceMono.variable}`}
+    >
       <head>
         {/* Structured Data - Organization Schema */}
         <script

@@ -18,8 +18,11 @@ export default function Home() {
     <>
       <SpatialBackground />
       <HashScrollHandler />
-      <main className="flex min-h-screen flex-col selection:bg-[#3B82F6]/30">
-        <Navbar />
+      <Navbar />
+      <main
+        id="top"
+        className="relative flex min-h-screen flex-col selection:bg-[#3B82F6]/30"
+      >
         <Hero />
         <Overview />
         <Clients />

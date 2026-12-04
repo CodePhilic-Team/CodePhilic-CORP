@@ -78,7 +78,7 @@ export function Contact() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col gap-4 mb-16 max-w-3xl"
         >
-          <span className="text-[#3B82F6] text-sm font-semibold uppercase tracking-widest font-heading">
+          <span className="text-[#3B82F6] text-sm font-bold uppercase tracking-[0.22em] font-code">
             Contact
           </span>
           <h2 className="font-heading tracking-tighter text-4xl md:text-5xl font-bold text-foreground">
