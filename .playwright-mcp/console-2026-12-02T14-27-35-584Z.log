@@ -239372,3 +239372,11 @@ Import trace:
 [ 1903592ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_f3530cac._.js:2298
 [ 1903754ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_f3530cac._.js:2298
 [ 1903980ms] [LOG] [Fast Refresh] done in 351ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_f3530cac._.js:2298
+[ 3737709ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_f3530cac._.js:2298
+[ 3738015ms] [LOG] [Fast Refresh] done in 411ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_f3530cac._.js:2298
+[ 3784652ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_f3530cac._.js:2298
+[ 3784838ms] [LOG] [Fast Refresh] done in 291ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_f3530cac._.js:2298
+[ 4041321ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=ViOlPSyh2EuNYu0NUNozh' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_17643121._.js:10879
+[ 4042333ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=ViOlPSyh2EuNYu0NUNozh' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_17643121._.js:10879
+[ 4043354ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=ViOlPSyh2EuNYu0NUNozh' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_17643121._.js:10879
+[ 4044362ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=ViOlPSyh2EuNYu0NUNozh' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_17643121._.js:10879

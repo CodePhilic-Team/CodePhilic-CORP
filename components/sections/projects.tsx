@@ -379,7 +379,7 @@ export function Projects() {
   const activeCat = filter === "all" ? null : catOf(filter);
 
   return (
-    <section id="work" className="relative scroll-mt-24 overflow-hidden py-24 md:py-32">
+    <section id="work" className="relative scroll-mt-24 overflow-clip py-24 md:py-32">
       <div id="projects" className="pointer-events-none absolute -top-24" />
 
       {/* ambient glow follows the active project's colour */}
@@ -486,13 +486,14 @@ export function Projects() {
             initial={{ opacity: 0, y: 24 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="border-t border-white/10"
+            // its own scroll area, so the page doesn't have to travel through every row
+            className="max-h-[420px] overflow-y-auto border-y border-white/10 [scrollbar-color:rgba(255,255,255,0.22)_transparent] [scrollbar-width:thin] md:max-h-[620px]"
           >
             {list.map((p) => {
               const cat = catOf(p.cat);
               const isActive = p.id === active.id;
               return (
-                <li key={p.id} className="border-b border-white/10">
+                <li key={p.id} className="border-b border-white/10 last:border-b-0">
                   <button
                     type="button"
                     onMouseEnter={() => setActiveId(p.id)}

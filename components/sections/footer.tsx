@@ -108,7 +108,7 @@ export function Footer() {
                     01812049163 (Rakibul)
                   </a>
                   <a href="tel:0172889798" className="hover:text-[#3B82F6] transition-colors whitespace-nowrap">
-                    0172889798 (Habib)
+                    017255889798 (Habib)
                   </a>
                   <a href="tel:01765848893" className="hover:text-[#3B82F6] transition-colors whitespace-nowrap">
                     01765848893 (Dhruba)
@@ -130,7 +130,6 @@ export function Footer() {
               <li><a href="#services" className="hover:text-slate-900 dark:hover:text-white transition-colors">Services</a></li>
               <li><a href="#work" className="hover:text-slate-900 dark:hover:text-white transition-colors">Our Work</a></li>
               <li><a href="#contact" className="hover:text-slate-900 dark:hover:text-white transition-colors">Contact</a></li>
-              <li><Link href="/invoice-generator" className="hover:text-slate-900 dark:hover:text-white transition-colors">Invoice Generator</Link></li>
             </ul>
           </div>
 
