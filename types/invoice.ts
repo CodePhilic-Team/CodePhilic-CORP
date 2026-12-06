@@ -54,6 +54,10 @@ export interface PaymentDetails {
   upiOrId?: string;
   cashReceiver?: string;
   cashInstructions?: string;
+  mobileProvider?: string;
+  mobileNumber?: string;
+  mobileAccountType?: string;
+  mobileTransactionId?: string;
 }
 
 export interface InvoiceMeta {
@@ -69,6 +73,10 @@ export interface InvoiceMeta {
   terms: string;
   signatoryName: string;
   signatoryRole: string;
+  verifiedByName?: string;
+  verifiedByRole?: string;
+  cpoVerifiedByName?: string;
+  cpoVerifiedByRole?: string;
   discountType: 'percentage' | 'fixed';
   discountValue: number;
   taxRate: number; // percentage
@@ -78,7 +86,10 @@ export interface InvoiceMeta {
   paidSealColor?: 'emerald' | 'red' | 'blue';
   showQrCode?: boolean;
   showGeneratedNote?: boolean; // Online Generated mode: show/hide the "computer-generated" note
-  paymentMethodType?: 'bank' | 'cash' | 'none';
+  showVerifiedBy?: boolean;
+  showCpoVerifiedBy?: boolean;
+  showAuthorizedBy?: boolean;
+  paymentMethodType?: 'bank' | 'mobile' | 'cash' | 'none';
   documentType?: DocumentType;
   generationMode?: GenerationMode;
   unitType?: UnitType;

@@ -22,9 +22,9 @@ export const CODEPHILIC_COMPANY_DEFAULT = {
   vatNo: '',
   address: 'Arif Nagar, Santosh, Tangail.',
   cityCountry: 'Bangladesh',
-  email: 'contact@codephilic.com',
+  email: 'finance@codephilic.com',
   phone: '01812049163 / 0172889798',
-  website: 'https://codephilic.com',
+  website: 'https://www.codephilic.com',
   logoUrl: '/cpLOGO.png',
 };
 
@@ -40,6 +40,9 @@ export const DEFAULT_PAYMENT_DETAILS = {
   upiOrId: 'wire-transfers@codephilic.com',
   cashReceiver: 'Authorized CodePhilic Representative',
   cashInstructions: 'Cash handed over in person upon milestone completion / delivery. Official money receipt issued.',
+  mobileProvider: 'bKash',
+  mobileNumber: '01812-049163',
+  mobileAccountType: 'Merchant',
 };
 
 export const DEFAULT_INVOICE: InvoiceData = {
