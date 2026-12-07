@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import Image from "next/image";
+import { animate, motion, useMotionValue, useTransform } from "framer-motion";
 
 /** Wallpaper shown on both screens: deep navy with blue/violet bloom. */
 const SCREEN_BG =
@@ -156,23 +158,141 @@ export function DeviceMockup() {
   );
 }
 
-/** Completed-work summary: shown right under the hero CTAs so it reads at first glance. */
+// The CodePhilic mark's geometry, minus its inner ribbon so a number can sit in the middle.
+// Listed in the order the current "charges" them.
+// stroke of the "P": 80 wide, 266 long, ending flush with the outer edge, on the axis from the hexagon centre (518,553) to its bottom corner
+const BAR = "M478,791 L558,745 L558,1011 L478,1057 Z";
+
+const FACETS = [
+  { d: "M518,72 L90,318 Q70,330 70,352 L70,752 Q70,775 90,787 L445,992 L445,900 L150,729 L150,376 L518,164 Z", from: ["white", 45], to: ["black", 30], dir: [0, 0, 0.3, 1] },
+  { d: "M518,72 L962,330 L886,376 L518,164 Z", from: ["black", 35], to: ["white", 40], dir: [0, 0, 1, 0] },
+  { d: "M962,330 Q966,338 966,352 L966,652 Q966,665 962,672 L886,628 L886,376 Z", from: ["black", 15], to: ["white", 20], dir: [0, 0, 1, 0] },
+  { d: "M886,628 L962,672 Q958,682 945,690 L558,914 L558,822 Z", from: ["black", 40], to: ["white", 10], dir: [0, 0, 1, 0] },
+  { d: BAR, from: ["white", 50], to: ["black", 10], dir: [0, 0, 1, 0.6] },
+  { d: BAR, transform: "rotate(-120 518 553)", from: ["black", 35], to: ["white", 25], dir: [0, 1, 1, 0] },
+] as const;
+const CHEVRONS = 5;
+const shade = (color: string, [mix, amount]: readonly [string, number]) =>
+  `color-mix(in srgb, ${color}, ${mix} ${amount}%)`;
+
+const STATS = [
+  { value: 10, suffix: "+", label: "Projects delivered", note: "Web, mobile & IoT", color: "#3B82F6" },
+  { value: 7, suffix: "+", label: "Organizations", note: "Institutions & businesses", color: "#10B981" },
+  { value: 4, suffix: "", label: "Owned products", note: "Built & operated by us", color: "#F59E0B" },
+  { value: 2, suffix: "", label: "AI products", note: "In development", color: "#F43F5E" },
+];
+
+function CountUp({ to, delay }: { to: number; delay: number }) {
+  const value = useMotionValue(0);
+  const rounded = useTransform(value, (v) => Math.round(v));
+  useEffect(() => {
+    const controls = animate(value, to, { duration: 1, delay, ease: [0.16, 1, 0.3, 1] });
+    return () => controls.stop();
+  }, [to, delay, value]);
+  return <motion.span>{rounded}</motion.span>;
+}
+
+// Power-on timeline (seconds): a dial lights up, its wire fills, the next dial lights up.
+const START = 0.8;
+const WIRE = 0.9;
+const CHARGE = 0.45;
+const powerAt = (i: number) => START + i * (CHARGE + WIRE);
+
+/** Completed-work summary: logo-shaped dials that power up from left to right. */
 export function HeroStats() {
   return (
-      <div className="relative mx-auto grid w-full max-w-4xl grid-cols-2 border-l border-t border-white/10 bg-white/[0.03] text-left backdrop-blur-md md:grid-cols-4">
-        {[
-          ["10+", "Projects delivered", "Web, mobile & IoT systems"],
-          ["7+", "Organizations", "Institutions & businesses served"],
-          ["4", "Owned products", "Built and operated by CodePhilic"],
-          ["2", "AI products", "Currently in development"],
-        ].map(([n, l, d]) => (
-          <div key={l} className="flex flex-col gap-1 border-b border-r border-white/10 px-4 py-3.5 sm:px-6 sm:py-4">
-            <span className="text-gradient-brand font-display text-2xl font-semibold leading-none tracking-[-0.04em] sm:text-3xl">{n}</span>
-            <span className="mt-1.5 text-[13px] font-semibold text-foreground">{l}</span>
-            <span className="hidden text-[11px] leading-snug text-foreground/50 sm:block">{d}</span>
-          </div>
-        ))}
-      </div>
+    <div className="relative mx-auto grid w-full max-w-4xl grid-cols-2 gap-y-8 md:grid-cols-4">
+      {/* one set of facet gradients per dial colour */}
+      <svg aria-hidden className="absolute size-0">
+        <defs>
+          {STATS.flatMap(({ color }, i) =>
+            FACETS.map(({ from, to, dir }, k) => (
+              <linearGradient key={`${i}-${k}`} id={`stat-facet-${i}-${k}`} x1={dir[0]} y1={dir[1]} x2={dir[2]} y2={dir[3]}>
+                <stop offset="0" style={{ stopColor: shade(color, from) }} />
+                <stop offset="1" style={{ stopColor: shade(color, to) }} />
+              </linearGradient>
+            )),
+          )}
+        </defs>
+      </svg>
 
+      {STATS.map(({ value, suffix, label, note, color }, i) => {
+        const on = powerAt(i);
+        const next = STATS[i + 1];
+        return (
+          <div key={label} className="group relative flex flex-col items-center text-center">
+            {/* >>> current flowing to the next dial, one chevron at a time */}
+            {next && (
+              <div
+                aria-hidden
+                className="absolute left-[calc(50%+62px)] top-[56px] hidden h-5 w-[calc(100%-124px)] items-center justify-evenly md:flex"
+              >
+                {Array.from({ length: CHEVRONS }, (_, k) => (
+                  <span key={k} className="relative block h-4 w-2.5">
+                    <svg viewBox="0 0 10 16" className="absolute inset-0 text-foreground/15">
+                      <path d="M2 2 L8 8 L2 14" fill="none" stroke="currentColor" strokeWidth="3" />
+                    </svg>
+                    <motion.svg
+                      viewBox="0 0 10 16"
+                      className="absolute inset-0 overflow-visible"
+                      style={{ filter: `drop-shadow(0 0 5px ${next.color})` }}
+                      initial={{ opacity: 0, x: -6 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.25, delay: on + CHARGE + k * (WIRE / CHEVRONS) }}
+                    >
+                      <path d="M2 2 L8 8 L2 14" fill="none" stroke={k < CHEVRONS / 2 ? color : next.color} strokeWidth="3" />
+                    </motion.svg>
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {/* muted until the current reaches it */}
+            <motion.div
+              className="flex flex-col items-center"
+              initial={{ filter: "grayscale(1)", opacity: 0.4 }}
+              animate={{ filter: "grayscale(0)", opacity: 1 }}
+              transition={{ duration: CHARGE, delay: on }}
+            >
+              <div className="relative h-[132px] w-[119px] transition-transform duration-500 group-hover:scale-110">
+                <motion.span
+                  aria-hidden
+                  className="absolute inset-3 rounded-full blur-2xl"
+                  style={{ background: color }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: [0, 0.8, 0.35] }}
+                  transition={{ duration: 1, delay: on }}
+                />
+
+                <svg aria-hidden viewBox="62 62 912 1026" className="absolute inset-0 h-full w-full">
+                  {FACETS.map((facet, k) => (
+                    <g key={k} transform={"transform" in facet ? facet.transform : undefined}>
+                      <path d={facet.d} className="fill-foreground/15" />
+                      <motion.path
+                        d={facet.d}
+                        fill={`url(#stat-facet-${i}-${k})`}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.18, delay: on + k * (CHARGE / FACETS.length) }}
+                      />
+                    </g>
+                  ))}
+                </svg>
+
+                <div className="absolute inset-0 flex items-center justify-center pb-1.5">
+                  <span className="font-display text-3xl font-bold leading-none tracking-[-0.02em] text-foreground tabular-nums">
+                    <CountUp to={value} delay={on} />
+                    <span style={{ color }}>{suffix}</span>
+                  </span>
+                </div>
+              </div>
+
+              <span className="mt-3 text-sm font-semibold text-foreground">{label}</span>
+              <span className="text-xs text-foreground/55">{note}</span>
+            </motion.div>
+          </div>
+        );
+      })}
+    </div>
   );
 }

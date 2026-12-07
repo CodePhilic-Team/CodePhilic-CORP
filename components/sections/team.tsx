@@ -46,7 +46,7 @@ const team: TeamMember[] = [
     },
   },
   {
-    name: "Druba Paul",
+    name: "Dhruba Paul",
     image: "/team/dhrubax.jpg",
     role: "Co-Founder & CMO · Director",
     primaryRole: "Co-Founder & CMO",
@@ -135,7 +135,7 @@ const advisors: TeamMember[] = [
 
 const CUTOUTS: Record<string, string> = {
   "Md. Rakibul Islam": "/team/codephilic/rbf.webp",
-  "Druba Paul": "/team/codephilic/dp.webp",
+  "Dhruba Paul": "/team/codephilic/dp.webp",
   "Iftekhar Alam Shuvo": "/team/codephilic/sb.webp",
   "Md. Habibur Rahman": "/team/codephilic/hbff.webp",
 };
