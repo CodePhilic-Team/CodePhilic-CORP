@@ -1,6 +1,6 @@
 export type DocumentType = 'INVOICE' | 'PAYMENT_RECEIPT' | 'FINANCIAL_ESTIMATE';
 export type GenerationMode = 'online' | 'manual';
-export type UnitType = 'Qty' | 'Hrs' | 'Months' | 'Qty / Hrs';
+export type UnitType = 'Qty' | 'Hrs' | 'Months' | 'Price' | 'Service' | 'Qty / Hrs' | string;
 
 export type InvoiceStatus = 'PAID' | 'PENDING' | 'OVERDUE' | 'DRAFT' | 'PARTIALLY_PAID';
 

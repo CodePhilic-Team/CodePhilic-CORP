@@ -362,7 +362,17 @@ export default function InvoicePreview({ invoice }: InvoicePreviewProps) {
                   <tbody className="divide-y divide-slate-100">
                     {items.map((item, index) => {
                       const rowTotal = getItemTotal(item);
-                      const itemUnit = item.unit || (meta.unitType?.includes('Hrs') ? 'Hrs' : meta.unitType?.includes('Months') ? 'Months' : 'Qty');
+                      const itemUnit =
+                        item.unit ||
+                        (meta.unitType?.includes('Hrs')
+                          ? 'Hrs'
+                          : meta.unitType?.includes('Months')
+                            ? 'Months'
+                            : meta.unitType === 'Price'
+                              ? 'Price'
+                              : meta.unitType === 'Service'
+                                ? 'Service'
+                                : 'Qty');
                       return (
                         <tr key={item.id || index} className="align-top hover:bg-slate-50/40 transition-colors">
                           <td className="py-2.5 px-2.5 text-center text-black font-mono text-[11px]">

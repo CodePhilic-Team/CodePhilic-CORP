@@ -236,6 +236,16 @@ export default function InvoiceEditor({ invoice, setInvoice }: InvoiceEditorProp
     terms: false,
     company: false,
   });
+  const [customUnitMap, setCustomUnitMap] = useState<Record<string, boolean>>({});
+  const PRESET_UNITS = ['Hrs', 'Months', 'Qty', 'Price', 'Service'];
+
+  const resolveDefaultUnit = () => {
+    if (meta.unitType?.includes('Hrs')) return 'Hrs';
+    if (meta.unitType?.includes('Months')) return 'Months';
+    if (meta.unitType === 'Price') return 'Price';
+    if (meta.unitType === 'Service') return 'Service';
+    return 'Qty';
+  };
 
   const toggleSection = (section: keyof typeof sectionsOpen) => {
     setSectionsOpen((prev) => ({ ...prev, [section]: !prev[section] }));
@@ -306,7 +316,7 @@ export default function InvoiceEditor({ invoice, setInvoice }: InvoiceEditorProp
       title: preset?.title || 'Software Engineering Service',
       description: preset?.description || '',
       quantity: preset?.quantity || 1,
-      unit: preset?.unit || (meta.unitType?.includes('Hrs') ? 'Hrs' : meta.unitType?.includes('Months') ? 'Months' : 'Qty'),
+      unit: preset?.unit || resolveDefaultUnit(),
       rate: preset?.rate || 1000,
       taxable: preset?.taxable !== undefined ? preset?.taxable : true,
     };
@@ -835,6 +845,8 @@ export default function InvoiceEditor({ invoice, setInvoice }: InvoiceEditorProp
                   <option value="Qty">Qty</option>
                   <option value="Hrs">Hrs</option>
                   <option value="Months">Months</option>
+                  <option value="Price">Price</option>
+                  <option value="Service">Service</option>
                   <option value="Qty/Hrs">Qty/Hrs</option>
                   <option value="Qty/Months">Qty/Months</option>
                   <option value="Months/Hrs">Hrs/Months</option>
@@ -922,20 +934,52 @@ export default function InvoiceEditor({ invoice, setInvoice }: InvoiceEditorProp
                           className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                         />
                       </div>
-                      <div className="w-28 shrink-0">
-                        <label className="text-[10px] font-semibold text-slate-600 block mb-1">
+                      <div className="w-32 shrink-0 space-y-1.5">
+                        <label className="text-[10px] font-semibold text-slate-600 block">
                           Unit
                         </label>
-                        <select
-                          value={item.unit || (meta.unitType?.includes('Hrs') ? 'Hrs' : meta.unitType?.includes('Months') ? 'Months' : 'Qty')}
-                          onChange={(e) => handleItemChange(index, 'unit', e.target.value)}
-                          className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer shadow-xs"
-                          title="Select unit for this item (Hrs / Months / Qty)"
-                        >
-                          <option value="Hrs">Hrs</option>
-                          <option value="Months">Months</option>
-                          <option value="Qty">Qty</option>
-                        </select>
+                        {(() => {
+                          const itemKey = item.id || String(index);
+                          const effectiveUnit = item.unit !== undefined ? item.unit : resolveDefaultUnit();
+                          const isCustomUnit = Boolean(customUnitMap[itemKey]) || (effectiveUnit !== '' && !PRESET_UNITS.includes(effectiveUnit));
+                          return (
+                            <>
+                              <select
+                                value={isCustomUnit ? '__custom__' : effectiveUnit}
+                                onChange={(e) => {
+                                  if (e.target.value === '__custom__') {
+                                    setCustomUnitMap((prev) => ({ ...prev, [itemKey]: true }));
+                                    if (PRESET_UNITS.includes(effectiveUnit)) {
+                                      handleItemChange(index, 'unit', '');
+                                    }
+                                  } else {
+                                    setCustomUnitMap((prev) => ({ ...prev, [itemKey]: false }));
+                                    handleItemChange(index, 'unit', e.target.value);
+                                  }
+                                }}
+                                className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer shadow-xs"
+                                title="Select unit for this item or choose Custom to type a new unit"
+                              >
+                                <option value="Hrs">Hrs</option>
+                                <option value="Months">Months</option>
+                                <option value="Qty">Qty</option>
+                                <option value="Price">Price</option>
+                                <option value="Service">Service</option>
+                                <option value="__custom__">Custom...</option>
+                              </select>
+                              {isCustomUnit && (
+                                <input
+                                  type="text"
+                                  value={item.unit ?? ''}
+                                  onChange={(e) => handleItemChange(index, 'unit', e.target.value)}
+                                  placeholder="Type unit..."
+                                  autoFocus
+                                  className="w-full px-2.5 py-1 rounded-md border border-blue-300 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                />
+                              )}
+                            </>
+                          );
+                        })()}
                       </div>
                     </div>
 
