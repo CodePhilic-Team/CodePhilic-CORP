@@ -19,6 +19,7 @@
   --font-sf: var(--font-inter-tight), var(--font-inter), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, system-ui, sans-serif;
   --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-display: var(--font-space-grotesk), var(--font-inter-tight), system-ui, sans-serif;
+  --font-future: var(--font-orbitron), var(--font-space-grotesk), system-ui, sans-serif;
   --font-code: var(--font-space-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 

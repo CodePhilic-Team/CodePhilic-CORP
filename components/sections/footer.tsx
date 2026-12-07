@@ -4,48 +4,104 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Linkedin, Facebook } from "lucide-react";
 import DecryptedText from "@/components/DecryptedText";
-// import dynamic from "next/dynamic";
+import type { IconType } from "react-icons";
+import {
+  SiNextdotjs,
+  SiReact,
+  SiTypescript,
+  SiTailwindcss,
+  SiVuedotjs,
+  SiAngular,
+  SiFlutter,
+  SiKotlin,
+  SiSwift,
+  SiAndroid,
+  SiApple,
+  SiNodedotjs,
+  SiExpress,
+  SiNestjs,
+  SiLaravel,
+  SiPhp,
+  SiPython,
+  SiDjango,
+  SiFastapi,
+  SiOpenjdk,
+  SiSpringboot,
+  SiGo,
+  SiPostgresql,
+  SiMysql,
+  SiMongodb,
+  SiRedis,
+  SiFirebase,
+  SiGraphql,
+  SiDocker,
+  SiKubernetes,
+  SiTensorflow,
+  SiPytorch,
+  SiArduino,
+  SiRaspberrypi,
+} from "react-icons/si";
 
 
 
-const ROW1 = [
-  { name: "NEXT.JS",      logo: "/icons8-next.js-48.png" },
-  { name: "REACT",        logo: null },
-  { name: "TYPESCRIPT",   logo: "/icons8-typescript-48.png" },
-  { name: "TAILWIND CSS", logo: null },
-  { name: "NODE.JS",      logo: "/node.png" },
-  { name: "FLUTTER",      logo: null },
-  { name: "ANDROID",      logo: null },
+type Stack = { name: string; Icon: IconType; color?: string };
+
+const ROW1: Stack[] = [
+  { name: "NEXT.JS", Icon: SiNextdotjs },
+  { name: "REACT", Icon: SiReact, color: "#61DAFB" },
+  { name: "TYPESCRIPT", Icon: SiTypescript, color: "#3178C6" },
+  { name: "TAILWIND CSS", Icon: SiTailwindcss, color: "#06B6D4" },
+  { name: "VUE.JS", Icon: SiVuedotjs, color: "#4FC08D" },
+  { name: "ANGULAR", Icon: SiAngular, color: "#DD0031" },
+  { name: "FLUTTER", Icon: SiFlutter, color: "#54C5F8" },
+  { name: "KOTLIN", Icon: SiKotlin, color: "#7F52FF" },
+  { name: "SWIFT", Icon: SiSwift, color: "#F05138" },
+  { name: "ANDROID", Icon: SiAndroid, color: "#3DDC84" },
+  { name: "IOS", Icon: SiApple },
 ];
 
-const ROW2 = [
-  { name: "EXPRESS.JS",  logo: "/icons8-express-js-50.png" },
-  { name: "PYTHON",      logo: null },
-  { name: "DJANGO",      logo: null },
-  { name: "POSTGRESQL",  logo: "/icons8-postgresql-50.png" },
-  { name: "MONGODB",     logo: "/icons8-mongodb-24.png" },
-  { name: "IOS",         logo: null },
+const ROW2: Stack[] = [
+  { name: "NODE.JS", Icon: SiNodedotjs, color: "#5FA04E" },
+  { name: "EXPRESS.JS", Icon: SiExpress },
+  { name: "NESTJS", Icon: SiNestjs, color: "#E0234E" },
+  { name: "LARAVEL", Icon: SiLaravel, color: "#FF2D20" },
+  { name: "PHP", Icon: SiPhp, color: "#777BB4" },
+  { name: "PYTHON", Icon: SiPython, color: "#3776AB" },
+  { name: "DJANGO", Icon: SiDjango, color: "#44B78B" },
+  { name: "FASTAPI", Icon: SiFastapi, color: "#009688" },
+  { name: "JAVA", Icon: SiOpenjdk },
+  { name: "SPRING BOOT", Icon: SiSpringboot, color: "#6DB33F" },
+  { name: "GO", Icon: SiGo, color: "#00ADD8" },
 ];
 
-function MarqueeRow({ items, reverse = false }: { items: { name: string; logo: string | null }[]; reverse?: boolean }) {
-  const doubled = [...items, ...items, ...items, ...items];
+const ROW3: Stack[] = [
+  { name: "POSTGRESQL", Icon: SiPostgresql, color: "#4169E1" },
+  { name: "MYSQL", Icon: SiMysql, color: "#4479A1" },
+  { name: "MONGODB", Icon: SiMongodb, color: "#47A248" },
+  { name: "REDIS", Icon: SiRedis, color: "#FF4438" },
+  { name: "FIREBASE", Icon: SiFirebase, color: "#DD2C00" },
+  { name: "GRAPHQL", Icon: SiGraphql, color: "#E10098" },
+  { name: "DOCKER", Icon: SiDocker, color: "#2496ED" },
+  { name: "KUBERNETES", Icon: SiKubernetes, color: "#326CE5" },
+  { name: "TENSORFLOW", Icon: SiTensorflow, color: "#FF6F00" },
+  { name: "PYTORCH", Icon: SiPytorch, color: "#EE4C2C" },
+  { name: "ARDUINO", Icon: SiArduino, color: "#00878F" },
+  { name: "RASPBERRY PI", Icon: SiRaspberrypi, color: "#A22846" },
+];
+
+function MarqueeRow({ items, reverse = false }: { items: Stack[]; reverse?: boolean }) {
+  // four copies: each half must be wider than large screens for a seamless loop
+  const looped = [...items, ...items, ...items, ...items];
   return (
-    <div className="w-full overflow-hidden">
-      <div className={`flex gap-12 whitespace-nowrap ${reverse ? "animate-marquee-reverse" : "animate-marquee"}`}
-        style={{ width: "max-content" }}>
-        {doubled.map((item, i) => (
-          <span key={i} className="inline-flex items-center gap-3 text-5xl font-bold font-heading uppercase text-slate-400 dark:text-white/30">
-            {item.logo && (
-              <Image
-                src={item.logo}
-                alt={item.name}
-                width={40}
-                height={40}
-                className="opacity-60 dark:opacity-50 object-contain"
-              />
-            )}
-            {item.name}
-            <span className="text-slate-300 dark:text-white/20 ml-4">•</span>
+    <div className="w-full overflow-hidden py-1">
+      <div
+        className={`flex w-max motion-reduce:animate-none ${reverse ? "animate-marquee-reverse" : "animate-marquee"}`}
+        style={{ animationDuration: `${items.length * 7}s` }}
+      >
+        {looped.map(({ name, Icon, color }, i) => (
+          // logos only; the name stays available to screen readers and on hover
+          <span key={i} title={name} className="flex shrink-0 items-center pr-14 text-slate-900 md:pr-20 dark:text-white">
+            <Icon role="img" aria-label={name} className="size-11 md:size-14" style={{ color }} />
           </span>
         ))}
       </div>
@@ -62,20 +118,43 @@ export function Footer() {
         <div className="absolute inset-0 z-0 opacity-10 dark:opacity-20 pointer-events-none">
           
         </div>
-        <div className="relative z-10 flex justify-center mb-6 md:mb-10">
-          <DecryptedText
-            text="Our Tech Stacks"
-            animateOn="view"
-            sequential={true}
-            speed={90}
-            revealDirection="start"
-            className="text-3xl md:text-7xl font-bold font-heading text-slate-900 dark:text-white tracking-tight"
-            encryptedClassName="text-3xl md:text-7xl font-bold font-heading text-blue-500/50 dark:text-blue-400/60 tracking-tight"
-          />
+        {/* Futuristic HUD-style title */}
+        <div className="relative z-10 mb-10 flex flex-col items-center gap-4 px-4 text-center md:mb-14">
+          <div className="flex items-center gap-3">
+            <span aria-hidden className="h-px w-10 bg-gradient-to-r from-transparent to-[#3B82F6] md:w-20" />
+           
+            <span aria-hidden className="h-px w-10 bg-gradient-to-l from-transparent to-[#3B82F6] md:w-20" />
+          </div>
+
+          <h2 className="text-gradient-brand font-future text-2xl font-extrabold uppercase tracking-[0.12em] sm:text-4xl md:text-6xl">
+            <DecryptedText
+              text="Our Tech Stacks"
+              animateOn="view"
+              sequential={true}
+              speed={90}
+              revealDirection="start"
+              encryptedClassName="[-webkit-text-fill-color:#41CCFB] opacity-70"
+            />
+          </h2>
+
+          {/* scanner line with end nodes */}
+          <div aria-hidden className="flex w-full max-w-md items-center">
+            <span className="size-1.5 rotate-45 bg-[#3B82F6]" />
+            <span className="h-px flex-1 bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6]/20 to-transparent" />
+            <span className="allow-shadow h-1 w-16 bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#CE6BFC] shadow-[0_0_16px_2px_rgba(139,92,246,0.7)]" />
+            <span className="h-px flex-1 bg-gradient-to-l from-[#CE6BFC] via-[#8B5CF6]/20 to-transparent" />
+            <span className="size-1.5 rotate-45 bg-[#CE6BFC]" />
+          </div>
+
+          {/* Motto */}
+          <p className="font-future text-sm font-medium uppercase tracking-[0.18em] text-slate-700 sm:text-lg dark:text-white/80">
+            <span className="text-gradient-brand font-black">YES,</span> we cover your stack
+          </p>
         </div>
         <div className="w-full overflow-hidden select-none pointer-events-none relative z-10 flex flex-col gap-6">
           <MarqueeRow items={ROW1} />
           <MarqueeRow items={ROW2} reverse />
+          <MarqueeRow items={ROW3} />
         </div>
       </div>
       <div className="container max-w-7xl mx-auto px-4 md:px-6 py-12 flex flex-col gap-8 relative z-10">
@@ -107,8 +186,8 @@ export function Footer() {
                   <a href="tel:01812049163" className="hover:text-[#3B82F6] transition-colors whitespace-nowrap">
                     01812049163 (Rakibul)
                   </a>
-                  <a href="tel:0172889798" className="hover:text-[#3B82F6] transition-colors whitespace-nowrap">
-                    017255889798 (Habib)
+                  <a href="tel:01725889798" className="hover:text-[#3B82F6] transition-colors whitespace-nowrap">
+                    01725889798 (Habib)
                   </a>
                   <a href="tel:01765848893" className="hover:text-[#3B82F6] transition-colors whitespace-nowrap">
                     01765848893 (Dhruba)

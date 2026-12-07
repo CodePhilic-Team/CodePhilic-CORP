@@ -1,5 +1,5 @@
 import "./globals.css";
-import { Inter, Inter_Tight, Space_Grotesk, Space_Mono } from "next/font/google";
+import { Inter, Inter_Tight, Space_Grotesk, Space_Mono, Orbitron } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import {
   metadata,
@@ -27,6 +27,8 @@ const interTight = Inter_Tight({
 const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], display: "swap" });
 const spaceMono = Space_Mono({ variable: "--font-space-mono", subsets: ["latin"], weight: ["400", "700"], display: "swap" });
 
+const orbitron = Orbitron({ variable: "--font-orbitron", subsets: ["latin"], display: "swap" });
+
 export { viewport };
 export { metadata };
 
@@ -39,7 +41,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${interTight.variable} ${spaceGrotesk.variable} ${spaceMono.variable}`}
+      className={`${inter.variable} ${interTight.variable} ${spaceGrotesk.variable} ${spaceMono.variable} ${orbitron.variable}`}
     >
       <head>
         {/* Structured Data - Organization Schema */}

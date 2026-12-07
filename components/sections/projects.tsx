@@ -205,7 +205,7 @@ function hostOf(link: string) {
 function ProjectVisual({ accent, id }: { accent: string; id: number }) {
   const n = String(id + 1).padStart(2, "0");
   return (
-    <div className="relative h-44 w-full overflow-hidden border-b border-white/10 sm:h-56">
+    <div className="relative h-44 w-full overflow-hidden border-b border-foreground/10 sm:h-56">
       <div
         className="absolute inset-0"
         style={{
@@ -216,7 +216,7 @@ function ProjectVisual({ accent, id }: { accent: string; id: number }) {
         className="absolute inset-0 opacity-[0.18]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
+            "linear-gradient(var(--foreground) 1px, transparent 1px), linear-gradient(90deg, var(--foreground) 1px, transparent 1px)",
           backgroundSize: "28px 28px",
           maskImage:
             "radial-gradient(ellipse 80% 90% at 70% 30%, black 10%, transparent 75%)",
@@ -270,16 +270,16 @@ function PreviewPanel({ project }: { project: IndexedProject }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="border border-white/10 bg-[#0A0C14]/70 backdrop-blur-xl"
+      className="border border-foreground/10 bg-card/85 backdrop-blur-xl"
     >
       {/* browser chrome */}
-      <div className="flex items-center gap-3 border-b border-white/10 px-4 py-2.5">
+      <div className="flex items-center gap-3 border-b border-foreground/10 px-4 py-2.5">
         <div className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-white/15" />
-          <span className="size-2.5 rounded-full bg-white/15" />
-          <span className="size-2.5 rounded-full bg-white/15" />
+          <span className="size-2.5 rounded-full bg-foreground/15" />
+          <span className="size-2.5 rounded-full bg-foreground/15" />
+          <span className="size-2.5 rounded-full bg-foreground/15" />
         </div>
-        <div className="mx-auto min-w-0 truncate border border-white/[0.08] bg-white/[0.04] px-3 py-0.5 font-mono text-[11px] text-white/45">
+        <div className="mx-auto min-w-0 truncate border border-foreground/10 bg-foreground/[0.05] px-3 py-0.5 font-mono text-[11px] text-foreground/65">
           {host ?? "in private development"}
         </div>
         <span
@@ -300,12 +300,12 @@ function PreviewPanel({ project }: { project: IndexedProject }) {
           >
             {project.category}
           </span>
-          <h3 className="font-heading text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">
+          <h3 className="font-heading text-2xl font-semibold tracking-[-0.025em] text-foreground sm:text-3xl">
             {project.title}
           </h3>
         </div>
 
-        <p className="font-sans text-sm leading-relaxed text-white/60 sm:text-[15px]">
+        <p className="font-sans text-sm leading-relaxed text-foreground/75 sm:text-[15px]">
           {project.description}
         </p>
 
@@ -325,19 +325,19 @@ function PreviewPanel({ project }: { project: IndexedProject }) {
           ))}
         </div>
 
-        <div className="mt-1 flex items-center justify-between gap-4 border-t border-white/10 pt-5">
+        <div className="mt-1 flex items-center justify-between gap-4 border-t border-foreground/10 pt-5">
           {isLive ? (
             <a
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/cta inline-flex items-center gap-2 bg-white px-5 py-2.5 font-sans text-sm font-semibold text-[#0A0A14] transition-colors hover:bg-white/85"
+              className="group/cta inline-flex items-center gap-2 bg-foreground px-5 py-2.5 font-sans text-sm font-semibold text-background transition-opacity hover:opacity-85"
             >
               Visit project
               <ArrowUpRight className="size-4 transition-transform group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" />
             </a>
           ) : (
-            <span className="inline-flex items-center gap-2 border border-white/15 px-5 py-2.5 font-sans text-sm font-medium text-white/60">
+            <span className="inline-flex items-center gap-2 border border-foreground/15 px-5 py-2.5 font-sans text-sm font-medium text-foreground/75">
               <span className="relative flex size-2">
                 <span
                   className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60"
@@ -352,7 +352,7 @@ function PreviewPanel({ project }: { project: IndexedProject }) {
             </span>
           )}
           {project.cat === "ai" && (
-            <span className="hidden text-right font-sans text-xs text-white/40 md:block">
+            <span className="hidden text-right font-sans text-xs text-foreground/60 md:block">
               More details will be announced as these products move toward
               public release.
             </span>
@@ -418,7 +418,7 @@ export function Projects() {
           aria-label="Filter projects by category"
         >
           {[
-            { key: "all" as const, label: "All", accent: "#F8FAFC", count: PROJECTS.length },
+            { key: "all" as const, label: "All", accent: "#3B82F6", count: PROJECTS.length },
             ...CATEGORIES.map((c) => ({
               key: c.key,
               label: c.label,
@@ -442,9 +442,9 @@ export function Projects() {
                 }}
                 className="inline-flex items-center gap-2 border px-4 py-2 font-sans text-[13px] font-medium transition-colors duration-300"
                 style={{
-                  borderColor: selected ? tab.accent : "rgba(255,255,255,0.12)",
-                  background: selected ? `${tab.accent}1F` : "rgba(255,255,255,0.03)",
-                  color: selected ? "var(--foreground)" : "rgba(248,250,252,0.55)",
+                  borderColor: selected ? tab.accent : "color-mix(in srgb, var(--foreground) 18%, transparent)",
+                  background: selected ? `${tab.accent}1F` : "color-mix(in srgb, var(--foreground) 4%, transparent)",
+                  color: selected ? "var(--foreground)" : "color-mix(in srgb, var(--foreground) 78%, transparent)",
                 }}
               >
                 <span
@@ -467,13 +467,13 @@ export function Projects() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="font-sans text-base leading-relaxed text-foreground/60 md:text-lg"
+              className="font-sans text-base leading-relaxed text-foreground/75 md:text-lg"
             >
               {activeCat
                 ? activeCat.heading
                 : "Everything CodePhilic has built and is building — our own products, deployed technology, institutional solutions and AI in development."}
               {activeCat?.blurb && (
-                <span className="mt-2 block text-sm text-foreground/45">{activeCat.blurb}</span>
+                <span className="mt-2 block text-sm text-foreground/65">{activeCat.blurb}</span>
               )}
             </motion.p>
           </AnimatePresence>
@@ -487,13 +487,13 @@ export function Projects() {
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             // its own scroll area, so the page doesn't have to travel through every row
-            className="max-h-[420px] overflow-y-auto border-y border-white/10 [scrollbar-color:rgba(255,255,255,0.22)_transparent] [scrollbar-width:thin] md:max-h-[620px]"
+            className="max-h-[420px] overflow-y-auto border-y border-foreground/10 [scrollbar-color:color-mix(in_srgb,var(--foreground)_28%,transparent)_transparent] [scrollbar-width:thin] md:max-h-[620px]"
           >
             {list.map((p) => {
               const cat = catOf(p.cat);
               const isActive = p.id === active.id;
               return (
-                <li key={p.id} className="border-b border-white/10 last:border-b-0">
+                <li key={p.id} className="border-b border-foreground/10 last:border-b-0">
                   <button
                     type="button"
                     onMouseEnter={() => setActiveId(p.id)}
@@ -508,7 +508,7 @@ export function Projects() {
                     aria-pressed={isActive}
                     className="group relative flex w-full items-center gap-4 py-5 pl-5 pr-3 text-left transition-colors duration-300 sm:gap-5 sm:pl-6"
                     style={{
-                      background: isActive ? "rgba(255,255,255,0.04)" : "transparent",
+                      background: isActive ? "color-mix(in srgb, var(--foreground) 7%, transparent)" : "transparent",
                     }}
                   >
                     {/* accent bar */}
@@ -522,7 +522,7 @@ export function Projects() {
                     />
                     <span
                       className="w-7 shrink-0 font-mono text-xs transition-colors duration-300"
-                      style={{ color: isActive ? cat.accent : "rgba(248,250,252,0.3)" }}
+                      style={{ color: isActive ? cat.accent : "color-mix(in srgb, var(--foreground) 55%, transparent)" }}
                     >
                       {String(p.id + 1).padStart(2, "0")}
                     </span>
@@ -530,12 +530,12 @@ export function Projects() {
                       <span
                         className="block truncate font-heading text-base font-semibold tracking-[-0.015em] transition-colors duration-300 sm:text-lg"
                         style={{
-                          color: isActive ? "var(--foreground)" : "rgba(248,250,252,0.62)",
+                          color: isActive ? "var(--foreground)" : "color-mix(in srgb, var(--foreground) 80%, transparent)",
                         }}
                       >
                         {p.title}
                       </span>
-                      <span className="mt-0.5 flex items-center gap-2 font-sans text-[11px] uppercase tracking-wider text-foreground/35">
+                      <span className="mt-0.5 flex items-center gap-2 font-sans text-[11px] uppercase tracking-wider text-foreground/60">
                         <span
                           className="size-1.5 rounded-full"
                           style={{ background: cat.accent }}
