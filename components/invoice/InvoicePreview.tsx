@@ -353,7 +353,7 @@ export default function InvoicePreview({ invoice }: InvoicePreviewProps) {
                     <tr className="border-b-2 border-slate-300 text-black font-bold text-[11px]">
                       <th className="py-2.5 px-2.5 w-8 text-center text-black">#</th>
                       <th className="py-2.5 px-2.5">Description</th>
-                      <th className="py-2.5 px-2.5 text-center w-16">Unit</th>
+                      <th className="py-2.5 px-2.5 text-center w-28 whitespace-nowrap">Unit</th>
                       <th className="py-2.5 px-2.5 text-right w-16">Qty</th>
                       <th className="py-2.5 px-2.5 text-right w-24">Unit Rate</th>
                       <th className="py-2.5 px-2.5 text-right w-28">Amount</th>
@@ -388,7 +388,7 @@ export default function InvoicePreview({ invoice }: InvoicePreviewProps) {
                               </div>
                             )}
                           </td>
-                          <td className="py-2.5 px-2.5 text-center font-medium text-black text-[11px]">
+                          <td className="py-2.5 px-2.5 text-center font-medium text-black text-[11px] whitespace-nowrap">
                             {itemUnit}
                           </td>
                           <td className="py-2.5 px-2.5 text-right font-mono text-slate-700">
